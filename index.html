@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Guia e Questionário de Documentos — Passaporte Universitário Maricá (Edital 018/2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+      --error-container: #fbeae7;
+
+      /* Data series */
+      --data-1: #1a569e;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-error-rule: 5px solid var(--error);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --positive-container: #e3f2eb;
+      --on-positive-container: #004d29;
+      --inset-positive-rule: 5px solid var(--positive);
+      --warning: #944d00;
+      --warning-container: #fff4e5;
+      --on-warning-container: #663500;
+      --inset-warning-rule: 5px solid var(--warning);
+
+      /* Focused Tool Type Scale */
+      --display-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Title block */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hero-block h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    /* Stepper Navigation Bar */
+    .stepper-nav {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+    }
+    .stepper-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .stepper-item:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+      color: var(--on-surface);
+    }
+    .stepper-item:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .stepper-item.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .stepper-item.is-done {
+      border-bottom: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .stepper-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .stepper-item.is-active .stepper-num {
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+    .stepper-item.is-done .stepper-num {
+      background: var(--positive);
+      color: #ffffff;
+    }
+    .stepper-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Main asymmetric two-column layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Step panels: only active step is visible */
+    .step-section {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      border-top: 4px solid var(--primary);
+      background: var(--background);
+    }
+    .step-section.is-active {
+      display: flex;
+      animation: fadeStep var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeStep {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+    }
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+    .step-title-wrap h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .step-hint {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Bottom wizard navigation bar inside each step */
+    .wizard-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+      border-top: 2px solid var(--on-surface);
+    }
+    .wizard-footer-info {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Insets & callouts */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset--warning {
+      border-left: var(--inset-warning-rule);
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .inset--error {
+      border-left: var(--inset-error-rule);
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .figure-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-desc {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Form controls & labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .select-input { padding-right: var(--space-xl); }
+    .text-input:focus-visible,
+    .select-input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Radio & Checkbox option stacks */
+    .option-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+      min-height: 44px;
+    }
+    .option-row:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .option-row.is-selected {
+      border-color: var(--primary);
+      border-left: 6px solid var(--primary);
+      background: var(--surface-container-low);
+    }
+    .option-row input[type="radio"],
+    .option-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .option-row input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .option-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1;
+    }
+    .option-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .option-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .conditional-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Course & Institution table (Anexo III) */
+    .course-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+    }
+    .course-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .course-table th,
+    .course-table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .course-table th {
+      background: var(--surface-container-low);
+      font-weight: 800;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+    }
+    .course-table tr.is-chosen {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Status tags */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      line-height: 1.4;
+    }
+    .tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .button:hover:not(:disabled) { background: var(--tertiary); }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover:not(:disabled) { background: var(--surface-container); }
+    .button--danger-text {
+      background: var(--background);
+      color: var(--error);
+      border: 1px solid var(--error);
+      box-shadow: none;
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .button--danger-text:hover:not(:disabled) { background: var(--error-container); }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Household composer controls */
+    .household-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+    }
+    .stepper-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .stepper-count {
+      min-width: 64px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--outline);
+      background: var(--background);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      font-variant-numeric: tabular-nums;
+      padding: 0 var(--space-sm);
+    }
+
+    /* Resident block */
+    .resident-card {
+      border: 2px solid var(--outline);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-md);
+    }
+    .resident-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .resident-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .resident-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .resident-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 36px;
+      font-size: 0.9rem;
+    }
+    .inline-check input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .cat-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.875rem;
+    }
+    .cat-pill:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .cat-pill.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+    .cat-pill input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+    }
+
+    /* Document checklist rows */
+    .doc-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .doc-group-title {
+      margin: var(--space-sm) 0 var(--space-xs) 0;
+      font-size: var(--body-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: var(--space-xs);
+    }
+    .doc-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .doc-check-wrap { padding-top: 2px; }
+    .doc-check-wrap input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--positive);
+      cursor: pointer;
+    }
+    .doc-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .doc-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .doc-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Side summary rail */
+    .summary-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      border-top: 4px solid var(--primary);
+      padding-top: var(--space-md);
+      background: var(--background);
+    }
+    .summary-rail h2 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.92rem;
+    }
+    .summary-key { font-weight: 700; color: var(--on-surface); flex-shrink: 0; }
+    .summary-val {
+      text-align: right;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--data-1);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .save-panel {
+      border-top: 4px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .save-feedback {
+      margin: 0;
+      font-weight: 700;
+      color: var(--positive);
+    }
+
+    details.anexo-box {
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.anexo-box summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--tertiary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      max-width: 75ch;
+    }
+
+    /* Hidden printable PDF container (only visible when printing) */
+    #print-report {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+        line-height: 1.4;
+      }
+      .page-grid {
+        display: none !important;
+      }
+      #print-report {
+        display: block !important;
+        padding: 0;
+        margin: 0;
+      }
+      .pdf-header {
+        border-top: 5px solid #162e51;
+        border-bottom: 2px solid #0b0c0c;
+        padding: 10px 0 12px 0;
+        margin-bottom: 16px;
+      }
+      .pdf-kicker {
+        font-size: 8.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #505a5f;
+        margin-bottom: 4px;
+      }
+      .pdf-title {
+        font-size: 16pt;
+        font-weight: 800;
+        margin: 0 0 4px 0;
+        color: #0b0c0c;
+      }
+      .pdf-meta {
+        font-size: 9pt;
+        color: #505a5f;
+        margin: 0;
+      }
+      .pdf-grid {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 16px;
+        font-size: 9.5pt;
+      }
+      .pdf-grid td {
+        border: 1px solid #b1b4b6;
+        padding: 6px 8px;
+        vertical-align: top;
+      }
+      .pdf-grid strong {
+        color: #162e51;
+      }
+      .pdf-section-title {
+        font-size: 11pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #162e51;
+        border-bottom: 2px solid #162e51;
+        padding-bottom: 3px;
+        margin: 16px 0 8px 0;
+        page-break-after: avoid;
+      }
+      .pdf-subtitle {
+        font-size: 9.5pt;
+        font-weight: 700;
+        margin: 10px 0 4px 0;
+        color: #0b0c0c;
+        page-break-after: avoid;
+      }
+      .pdf-doc-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 8px 0;
+      }
+      .pdf-doc-item {
+        padding: 5px 0;
+        border-bottom: 1px solid #e0e0e0;
+        font-size: 9.2pt;
+        page-break-inside: avoid;
+      }
+      .pdf-badge {
+        display: inline-block;
+        font-size: 7.5pt;
+        font-weight: 800;
+        padding: 1px 5px;
+        margin-right: 6px;
+        border: 1px solid #0b0c0c;
+        text-transform: uppercase;
+      }
+      .pdf-badge--done {
+        background: #e3f2eb;
+        border-color: #00703c;
+        color: #004d29;
+      }
+      .pdf-badge--pending {
+        background: #f3f2f1;
+        border-color: #505a5f;
+        color: #0b0c0c;
+      }
+      .pdf-doc-desc {
+        display: block;
+        font-size: 8.2pt;
+        color: #505a5f;
+        margin-top: 2px;
+      }
+      .pdf-note {
+        margin-top: 16px;
+        padding: 8px 10px;
+        border-left: 4px solid #944d00;
+        background: #fff4e5;
+        font-size: 8.5pt;
+        color: #663500;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .stepper-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .step-section { padding: var(--space-md); }
+      .stepper-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wizard-footer { flex-direction: column-reverse; align-items: stretch; }
+      .action-row { flex-direction: column; align-items: stretch; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top index header -->
+    <header class="index-header">
+      <span>Guia Interativo de Documentação · Edital nº 018/2026</span>
+      <span>Passaporte Universitário — Graduação · Maricá</span>
+    </header>
+
+    <!-- Title & Lede -->
+    <section class="hero-block" aria-labelledby="page-title">
+      <h1 id="page-title">Passaporte Universitário (2026/2027) — O que você precisa separar</h1>
+      <p class="hero-lede">
+        Responda às etapas uma de cada vez para escolher curso e instituição do Anexo III e descobrir exatamente quais documentos você e cada morador da sua casa precisam separar conforme o Edital nº 018/2026. Seu progresso é salvo automaticamente.
+      </p>
+    </section>
+
+    <!-- Stepper Indicator Bar -->
+    <nav class="stepper-nav" aria-label="Etapas do questionário" id="stepper-nav">
+      <!-- Rendered by JS -->
+    </nav>
+
+    <!-- Main Asymmetric Workspace -->
+    <div class="workspace">
+      <main class="main-column" id="main-questionnaire">
+
+        <!-- STEP 1: GRUPO DE CONCORRÊNCIA -->
+        <section class="step-section is-active" id="step-panel-1" data-step="1" aria-labelledby="h-grupo">
+          <span class="step-kicker">Etapa 1 de 7</span>
+          <div class="step-header">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div class="step-title-wrap">
+              <h2 id="h-grupo">Grupo de concorrência e elegibilidade básica</h2>
+              <p class="step-hint">O Edital nº 018/2026 oferta até 1.120 bolsas integrais distribuídas em 4 grupos (Item 2.1.1).</p>
+            </div>
+          </div>
+
+          <div class="option-stack" id="group-options" role="radiogroup" aria-labelledby="h-grupo"></div>
+          <div id="group-subquestions"></div>
+
+          <div class="field-group">
+            <span class="field-label">Conferência rápida de requisitos eliminatórios (Item 3.1)</span>
+            <span class="field-hint">Marque os itens que se aplicam à sua situação atual antes de avançar:</span>
+            <div class="option-stack">
+              <label class="option-row">
+                <input type="checkbox" id="chk-tempo-marica" onchange="toggleEligibilityFlag('tempoMarica5Anos', this.checked)">
+                <span class="option-body">
+                  <span class="option-title">Resido em Maricá há, no mínimo, 5 anos completos (ou sou servidor efetivo com ≥ 3 anos)</span>
+                  <span class="option-desc">Contagem imediatamente anterior ao período da inscrição (Item 3.1.2 / 3.1.5).</span>
+                </span>
+              </label>
+              <label class="option-row">
+                <input type="checkbox" id="chk-sem-impedimento" onchange="toggleEligibilityFlag('semImpedimento', this.checked)">
+                <span class="option-body">
+                  <span class="option-title">Não possuo impedimento no Programa Passaporte Universitário</span>
+                  <span class="option-desc">Não fui desligado por descumprimento de normas, não concluí graduação como bolsista do programa e não estou com matrícula ativa, bloqueada, cancelada ou trancada (Itens 3.1.8 a 3.1.10).</span>
+                </span>
+              </label>
+            </div>
+            <div id="eligibility-warning"></div>
+          </div>
+
+          <div class="wizard-footer">
+            <span class="wizard-footer-info">Etapa 1 de 7</span>
+            <button type="button" class="button" onclick="goToStep(2)">Avançar para Cotas →</button>
+          </div>
+        </section>
+
+        <!-- STEP 2: MODALIDADE DE RESERVA / COTAS -->
+        <section class="step-section" id="step-panel-2" data-step="2" aria-labelledby="h-cota">
+          <span class="step-kicker">Etapa 2 de 7</span>
+          <div class="step-header">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <div class="step-title-wrap">
+              <h2 id="h-cota">Modalidade de reserva de vagas (cotas)</h2>
+              <p class="step-hint">O candidato deve escolher apenas uma única modalidade de reserva, vedada a escolha simultânea (Item 5.1.4).</p>
+            </div>
+          </div>
+
+          <div class="option-stack" id="cota-options" role="radiogroup" aria-labelledby="h-cota"></div>
+          <div id="cota-subquestions"></div>
+
+          <div class="wizard-footer">
+            <button type="button" class="button button--secondary" onclick="goToStep(1)">← Voltar</button>
+            <button type="button" class="button" onclick="goToStep(3)">Avançar para Curso e Instituição →</button>
+          </div>
+        </section>
+
+        <!-- STEP 3: CURSO E INSTITUIÇÃO (ANEXO III) -->
+        <section class="step-section" id="step-panel-3" data-step="3" aria-labelledby="h-curso">
+          <span class="step-kicker">Etapa 3 de 7</span>
+          <div class="step-header">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <div class="step-title-wrap">
+              <h2 id="h-curso">Escolha de curso e instituição (Anexo III)</h2>
+              <p class="step-hint">Selecione a instituição de ensino credenciada e o curso pretendido de acordo com o quadro do Anexo III do Edital nº 018/2026.</p>
+            </div>
+          </div>
+
+          <div id="course-group-notice"></div>
+
+          <div class="resident-fields-grid">
+            <div class="field-group">
+              <label class="field-label" for="sel-instituicao">Instituição de Ensino Superior (IES)</label>
+              <span class="field-hint">Anexo III — Capacidade de vagas ofertadas</span>
+              <select class="select-input" id="sel-instituicao" onchange="updateInstitution(this.value)">
+                <!-- Rendered by JS -->
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sel-curso">Curso de graduação pretendido</label>
+              <span class="field-hint">Item 2.3.1 — Informar no ato da inscrição</span>
+              <select class="select-input" id="sel-curso" onchange="updateCourse(this.value)">
+                <!-- Rendered by JS -->
+              </select>
+            </div>
+          </div>
+
+          <div id="selected-course-card"></div>
+
+          <div class="field-group">
+            <span class="field-label">Cursos e capacidades constantes no Anexo III do Edital</span>
+            <div class="course-table-wrap">
+              <table class="course-table" id="anexo-iii-table">
+                <thead>
+                  <tr>
+                    <th>Instituição</th>
+                    <th>Curso</th>
+                    <th>Capacidade</th>
+                  </tr>
+                </thead>
+                <tbody id="anexo-iii-tbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <button type="button" class="button button--secondary" onclick="goToStep(2)">← Voltar</button>
+            <button type="button" class="button" onclick="goToStep(4)">Avançar para Escolaridade e Residência →</button>
+          </div>
+        </section>
+
+        <!-- STEP 4: ESCOLARIDADE, ESTADO CIVIL E RESIDÊNCIA -->
+        <section class="step-section" id="step-panel-4" data-step="4" aria-labelledby="h-perfil">
+          <span class="step-kicker">Etapa 4 de 7</span>
+          <div class="step-header">
+            <span class="step-badge" aria-hidden="true">4</span>
+            <div class="step-title-wrap">
+              <h2 id="h-perfil">Escolaridade, estado civil e comprovação de residência</h2>
+              <p class="step-hint">Suas respostas ajustam os documentos pessoais e de moradia exigidos nos Itens 6.1, 6.2 e 6.3.</p>
+            </div>
+          </div>
+
+          <div class="resident-fields-grid">
+            <div class="field-group">
+              <label class="field-label" for="sel-escolaridade">Documento de conclusão do Ensino Médio</label>
+              <span class="field-hint">Item 6.2 e Quadro I</span>
+              <select class="select-input" id="sel-escolaridade" onchange="updateField('escolaridadeTipo', this.value)">
+                <option value="historico_diploma">Histórico Escolar + Diploma ou Certificado de Conclusão</option>
+                <option value="historico_declaracao">Histórico Escolar + Declaração de Escolaridade (até 60 dias)</option>
+                <option value="sem_historico">Concluí o Ensino Médio, mas não possuo Histórico Escolar</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sel-estado-civil">Estado civil do candidato</label>
+              <span class="field-hint">Item 6.1 e Quadro I</span>
+              <select class="select-input" id="sel-estado-civil" onchange="updateField('estadoCivil', this.value)">
+                <option value="solteiro">Solteiro(a)</option>
+                <option value="casado">Casado(a)</option>
+                <option value="divorciado">Divorciado(a)</option>
+                <option value="uniao_estavel">União Estável (anterior a 2021)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="option-row" id="row-filhos-menores">
+            <input type="checkbox" id="chk-filhos-menores" onchange="updateField('temFilhosMenores', this.checked)">
+            <span class="option-body">
+              <span class="option-title">Possuo filho(s) menor(es) de 18 anos</span>
+              <span class="option-desc">Exige certidão de nascimento ou documento de identificação oficial dos filhos menores (Item 6.1).</span>
+            </span>
+          </label>
+
+          <div id="residencia-block"></div>
+
+          <div class="wizard-footer">
+            <button type="button" class="button button--secondary" onclick="goToStep(3)">← Voltar</button>
+            <button type="button" class="button" onclick="goToStep(5)">Avançar para Moradores e Renda →</button>
+          </div>
+        </section>
+
+        <!-- STEP 5: COMPOSIÇÃO FAMILIAR E CATEGORIAS DE RENDA -->
+        <section class="step-section" id="step-panel-5" data-step="5" aria-labelledby="h-familia">
+          <span class="step-kicker">Etapa 5 de 7</span>
+          <div class="step-header">
+            <span class="step-badge" aria-hidden="true">5</span>
+            <div class="step-title-wrap">
+              <h2 id="h-familia">Composição familiar e documentos de renda por morador</h2>
+              <p class="step-hint">Defina quantas pessoas moram na mesma casa e selecione a(s) categoria(s) ocupacional(is) do Quadro II para cada integrante.</p>
+            </div>
+          </div>
+
+          <div class="inset">
+            <strong>Regra do grupo familiar (Item 3.1.7 e Item 6.9):</strong> Considera-se grupo familiar o conjunto de moradores do mesmo domicílio (com ou sem parentesco) que contribuam para o rendimento ou tenham despesas atendidas pelo grupo, além do responsável financeiro. Se um morador possuir mais de uma fonte de renda, marque todas as categorias correspondentes.
+          </div>
+
+          <div class="household-toolbar">
+            <div class="field-group">
+              <span class="field-label">Quantas pessoas moram na mesma casa (incluindo você)?</span>
+              <div class="stepper-wrap">
+                <button type="button" class="button button--secondary" id="btn-dec-morador" onclick="changeHouseholdCount(-1)" aria-label="Diminuir quantidade de moradores">− 1</button>
+                <div class="stepper-count" id="household-count-display" aria-live="polite">1</div>
+                <button type="button" class="button button--secondary" id="btn-inc-morador" onclick="changeHouseholdCount(1)" aria-label="Aumentar quantidade de moradores">+ 1</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="inp-sm-ref">Salário mínimo de referência (opcional, R$)</label>
+              <span class="field-hint">Para comparar sua renda familiar ao teto de 8 SM (Grupos I e II)</span>
+              <input type="number" class="text-input" id="inp-sm-ref" min="0" step="1" placeholder="Ex.: 1621" oninput="updateSmRef(this.value)">
+            </div>
+          </div>
+
+          <div id="income-calculator-banner"></div>
+          <div id="residents-list" class="option-stack"></div>
+
+          <div class="wizard-footer">
+            <button type="button" class="button button--secondary" onclick="goToStep(4)">← Voltar</button>
+            <button type="button" class="button" onclick="goToStep(6)">Avançar para Documentos do Candidato →</button>
+          </div>
+        </section>
+
+        <!-- STEP 6: CHECKLIST GERAL DO CANDIDATO -->
+        <section class="step-section" id="step-panel-6" data-step="6" aria-labelledby="h-docs-cand">
+          <span class="step-kicker">Etapa 6 de 7</span>
+          <div class="step-header">
+            <span class="step-badge" aria-hidden="true">6</span>
+            <div class="step-title-wrap">
+              <h2 id="h-docs-cand">Documentos gerais do candidato</h2>
+              <p class="step-hint">Lista dinâmica gerada pelas suas respostas anteriores. Marque cada caixa conforme você separar o documento correspondente.</p>
+            </div>
+          </div>
+
+          <div id="candidate-docs-container"></div>
+
+          <div class="wizard-footer">
+            <button type="button" class="button button--secondary" onclick="goToStep(5)">← Voltar</button>
+            <button type="button" class="button" onclick="goToStep(7)">Avançar para Resumo e PDF →</button>
+          </div>
+        </section>
+
+        <!-- STEP 7: SALVAMENTO E GERAÇÃO DE PDF -->
+        <section class="step-section" id="step-panel-7" data-step="7" aria-labelledby="h-salvar">
+          <span class="step-kicker">Etapa 7 de 7</span>
+          <div class="step-header">
+            <span class="step-badge" aria-hidden="true">7</span>
+            <div class="step-title-wrap">
+              <h2 id="h-salvar">Salvar questionário e gerar PDF</h2>
+              <p class="step-hint">Seu progresso é salvo automaticamente neste navegador. Você também pode gerar um arquivo PDF organizado para guardar no celular ou computador.</p>
+            </div>
+          </div>
+
+          <div class="inset inset--warning">
+            <strong>Atenção à regra de veracidade (Itens 6.11, 10.6 e 12.1):</strong> O valor da renda informado no Portal do Candidato deve ser idêntico aos comprovantes exigidos. Na fase de recursos, não é permitido alterar a composição do grupo familiar nem os valores de renda declarados.
+          </div>
+
+          <div class="save-panel">
+            <div class="field-group">
+              <span class="field-label" id="final-readiness-title">Situação atual da separação de documentos</span>
+              <p class="field-hint" id="final-readiness-summary" style="margin:0;"></p>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="button" id="btn-export-pdf" onclick="generatePdfReport()">
+                Gerar e salvar PDF
+              </button>
+              <button type="button" class="button button--secondary" id="btn-save-final" onclick="saveQuestionnaireExplicit()">
+                Salvar progresso agora
+              </button>
+              <button type="button" class="button button--secondary" id="btn-reset-all" onclick="handleResetClick(this)">
+                Limpar tudo e recomeçar
+              </button>
+            </div>
+
+            <p class="field-hint" style="margin:0;">
+              Dica: ao clicar em <strong>Gerar e salvar PDF</strong>, escolha a opção <em>“Salvar como PDF”</em> na janela de impressão do seu celular ou computador.
+            </p>
+            <p class="save-feedback" id="save-status-msg" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="wizard-footer">
+            <button type="button" class="button button--secondary" onclick="goToStep(6)">← Voltar para Documentos</button>
+            <span class="wizard-footer-info">Inscrições: 18/12/2026 a 01/01/2027</span>
+          </div>
+        </section>
+
+        <footer class="footer-note">
+          <strong>Fonte e aviso prático:</strong> Conteúdo baseado integralmente no Edital nº 018/2026 – Programa Passaporte Universitário (Modalidade Graduação). A inscrição oficial deve ser feita exclusivamente no Portal do Candidato (passaporteuniversitario.marica.rj.gov.br) entre 18/12/2026 e 01/01/2027 às 23h59. Dúvidas: Av. Roberto Silveira, nº 1978, Flamengo, Maricá/RJ.
+        </footer>
+      </main>
+
+      <!-- SIDE SUMMARY RAIL -->
+      <aside class="summary-rail" aria-label="Painel de acompanhamento">
+        <h2>Resumo do seu perfil</h2>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="rail-progress-bar"></div>
+        </div>
+        <ul class="summary-list" id="rail-summary-list"></ul>
+
+        <div class="inset">
+          <span class="figure-label">Período de inscrição online</span>
+          <p class="figure-desc" style="margin-top:0;color:var(--on-surface);">
+            <strong>18/12/2026 – 01/01/2027</strong><br>
+            Até as 23h59 (Brasília) · Portal do Candidato
+          </p>
+        </div>
+
+        <div class="inset">
+          <span class="figure-label">Critérios de desempate (Item 8)</span>
+          <p class="figure-desc" style="margin-top:0;color:var(--on-surface);">
+            1º Ter cursado todo o Ensino Médio em Maricá;<br>
+            2º Menor renda bruta familiar <em>per capita</em>;<br>
+            3º Maior idade até o término das inscrições.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Printable PDF report area (populated dynamically before window.print) -->
+  <div id="print-report" aria-hidden="true"></div>
+
+  <api-shim></api-shim>
+  <script>
+    const STORAGE_KEY = 'passaporte_marica_018_2026_v1';
+
+    const STEPS = [
+      { id: 1, short: 'Grupo' },
+      { id: 2, short: 'Cotas' },
+      { id: 3, short: 'Curso' },
+      { id: 4, short: 'Residência' },
+      { id: 5, short: 'Família' },
+      { id: 6, short: 'Candidato' },
+      { id: 7, short: 'PDF' }
+    ];
+
+    /* Anexo III — Capacidade de Vagas Ofertadas pelas Instituições de Ensino Credenciadas */
+    const ANEXO_III_INSTITUTIONS = [
+      {
+        id: 'estacio',
+        name: `UNIVERSIDADES ESTÁCIO DE SÁ – MARICÁ`,
+        courses: [
+          { name: `Farmácia`, capacity: 60, isMedicine: false },
+          { name: `Ciências Aeronáuticas`, capacity: 60, isMedicine: false }
+        ]
+      },
+      {
+        id: 'vassouras',
+        name: `UNIVERSIDADE DE VASSOURAS - MARICÁ`,
+        courses: [
+          { name: `Biomedicina`, capacity: 60, isMedicine: false },
+          { name: `Fisioterapia`, capacity: 60, isMedicine: false },
+          { name: `Terapia Ocupacional`, capacity: 60, isMedicine: false },
+          { name: `Engenharia Civil`, capacity: 60, isMedicine: false },
+          { name: `Engenharia de Software`, capacity: 60, isMedicine: false },
+          { name: `Pedagogia`, capacity: 60, isMedicine: false },
+          { name: `Nutrição - Bacharelado`, capacity: 60, isMedicine: false },
+          { name: `Ciências Contábeis`, capacity: 60, isMedicine: false },
+          { name: `CST em Turismo`, capacity: 60, isMedicine: false },
+          { name: `CST em Gestão Ambiental`, capacity: 60, isMedicine: false },
+          { name: `CST em Agroecologia`, capacity: 60, isMedicine: false },
+          { name: `CST em Energias Renováveis`, capacity: 60, isMedicine: false },
+          { name: `CST em Recursos Humanos`, capacity: 60, isMedicine: false },
+          { name: `CST em Gastronomia`, capacity: 60, isMedicine: false }
+        ]
+      },
+      {
+        id: 'facmar',
+        name: `FACMAR - MARICÁ`,
+        courses: [
+          { name: `Medicina`, capacity: 40, isMedicine: true },
+          { name: `Medicina Veterinária`, capacity: 60, isMedicine: false },
+          { name: `Enfermagem`, capacity: 60, isMedicine: false }
+        ]
+      }
+    ];
+
+    const GROUPS = [
+      {
+        id: 'I',
+        title: `Grupo I — Concluintes do Ensino Médio em Maricá`,
+        badge: `648 bolsas (60%)`,
+        desc: `Cursos de graduação (exceto Medicina). Ensino Médio concluído em escola pública em Maricá ou em instituição privada em Maricá com bolsa integral de 100%, com renda bruta familiar até 8 salários mínimos. (570 geral, 65 PCD, 13 FASP).`
+      },
+      {
+        id: 'II',
+        title: `Grupo II — Ampla Concorrência (Demais Graduações)`,
+        badge: `324 bolsas (30%)`,
+        desc: `Cursos de graduação (exceto Medicina). Ensino Médio em escola pública ou privada (desde que cumpra 5 anos de residência em Maricá), com renda bruta familiar até 8 salários mínimos. (286 geral, 32 PCD, 6 FASP).`
+      },
+      {
+        id: 'III',
+        title: `Grupo III — Servidores Públicos Municipais Efetivos`,
+        badge: `108 bolsas (10%)`,
+        desc: `Cursos de graduação (exceto Medicina). Exercício efetivo no Município de Maricá por, no mínimo, 3 anos completos. (95 geral, 11 PCD, 2 FASP).`
+      },
+      {
+        id: 'IV',
+        title: `Grupo IV — Ampla Concorrência – Medicina`,
+        badge: `40 bolsas`,
+        desc: `Curso de Medicina. Ensino Médio em escola pública ou privada e mensalidade do curso comprometendo no mínimo 40% da renda bruta familiar (conforme teto de decreto municipal vigente). (23 geral, 4 PCD, 12 negros, 1 FASP).`
+      }
+    ];
+
+    const COTAS = [
+      {
+        id: 'geral',
+        title: `Concorrência Geral do Grupo`,
+        badge: `Ampla do grupo`,
+        desc: `Concorre às vagas de concorrência geral dentro do grupo selecionado, sem reserva de cota específica.`
+      },
+      {
+        id: 'pcd',
+        title: `Pessoa com Deficiência (PCD)`,
+        badge: `10% das vagas`,
+        desc: `Nos termos do art. 2º da Lei Federal nº 13.146/2015, mediante apresentação de laudo médico com CID e CRM.`
+      },
+      {
+        id: 'fasp',
+        title: `FASP — Dependentes de Agente de Segurança Pública`,
+        badge: `2% das vagas`,
+        desc: `Filhos, cônjuges e dependentes legais de agente de segurança pública morto ou permanentemente incapacitado em razão do serviço (art. 6º-A da Lei Municipal nº 3.428/2023).`
+      },
+      {
+        id: 'negros',
+        title: `Candidatos Negros (Pretos ou Pardos)`,
+        badge: `30% em Medicina (12 vagas)`,
+        desc: `Exclusivo do Grupo IV (Medicina). Exige autodeclaração conforme quesito IBGE (Anexo II) e entrevista presencial de heteroidentificação.`,
+        onlyGroupIV: true
+      }
+    ];
+
+    const OCCUPATIONS = [
+      { id: 'estudante', label: `Estudante` },
+      { id: 'assalariado', label: `Empregado Assalariado ou Servidor` },
+      { id: 'rural', label: `Trabalhador Rural` },
+      { id: 'aposentado', label: `Aposentado ou Pensionista` },
+      { id: 'informal', label: `Trabalhador Informal` },
+      { id: 'autonomo', label: `Empresário / Trabalhador Autônomo` },
+      { id: 'mei', label: `MEI (Microempreendedor Individual)` },
+      { id: 'programa_social', label: `Beneficiário de Programa Social` },
+      { id: 'desempregado', label: `Desempregado` },
+      { id: 'menor_fora_escolar', label: `Menor de Idade Fora da Idade Escolar (< 4 anos em 31/03/2026)` }
+    ];
+
+    let currentStep = 1;
+    const visitedSteps = new Set([1]);
+
+    function createDefaultState() {
+      return {
+        currentStep: 1,
+        visitedSteps: [1],
+        grupo: 'I',
+        grupoIOrigem: 'publica',
+        servidorIsencaoResidencia: true,
+        medicinaSituacao: 'vestibular',
+        medicinaMensalidade: '',
+        tempoMarica5Anos: true,
+        semImpedimento: true,
+        cota: 'geral',
+        pcdIrreversivel: false,
+        faspMotivo: 'falecimento',
+        instituicaoId: 'vassouras',
+        cursoNome: 'Engenharia de Software',
+        escolaridadeTipo: 'historico_diploma',
+        estadoCivil: 'solteiro',
+        temFilhosMenores: false,
+        residenciaTitular: 'proprio',
+        salarioMinimoRef: '',
+        residents: [
+          {
+            id: 'r1',
+            isCandidate: true,
+            name: `Você (Candidato)`,
+            relation: `Candidato`,
+            menor18: false,
+            menor14: false,
+            income: '',
+            categories: ['estudante']
+          }
+        ],
+        docChecks: {},
+        lastSavedAt: null
+      };
+    }
+
+    let appState = createDefaultState();
+    let saveDebounceTimer = null;
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatBRL(val) {
+      const n = Number(val);
+      if (isNaN(n)) return 'R$ 0,00';
+      return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function iconSvg(name) {
+      if (name === 'trash') {
+        return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
+      }
+      return '';
+    }
+
+    function getSelectedInstitutionObj() {
+      return ANEXO_III_INSTITUTIONS.find(i => i.id === appState.instituicaoId) || ANEXO_III_INSTITUTIONS[1];
+    }
+
+    function getSelectedCourseObj() {
+      const inst = getSelectedInstitutionObj();
+      return inst.courses.find(c => c.name === appState.cursoNome) || inst.courses[0];
+    }
+
+    function renderStepperNav() {
+      const nav = document.getElementById('stepper-nav');
+      if (!nav) return;
+      nav.innerHTML = STEPS.map(s => {
+        const isActive = s.id === currentStep;
+        const isDone = visitedSteps.has(s.id) && s.id !== currentStep;
+        return `
+          <button type="button"
+                  class="stepper-item ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''}"
+                  onclick="goToStep(${s.id})"
+                  ${isActive ? 'aria-current="step"' : ''}>
+            <span class="stepper-num">${s.id}</span>
+            <span class="stepper-label">${escapeHtml(s.short)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function goToStep(stepNum, options = {}) {
+      const { skipScroll = false, skipSave = false } = options;
+      const target = Math.max(1, Math.min(STEPS.length, Number(stepNum)));
+      currentStep = target;
+      visitedSteps.add(target);
+      appState.currentStep = target;
+      appState.visitedSteps = Array.from(visitedSteps).sort((a, b) => a - b);
+
+      document.querySelectorAll('.step-section').forEach(sec => {
+        const num = Number(sec.dataset.step);
+        sec.classList.toggle('is-active', num === target);
+      });
+
+      renderStepperNav();
+      renderStatsAndRail();
+
+      if (!skipSave) {
+        persistStateToHost();
+      }
+
+      if (!skipScroll) {
+        const activePanel = document.getElementById(`step-panel-${target}`);
+        if (activePanel) {
+          activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function renderCourseSection() {
+      const noticeEl = document.getElementById('course-group-notice');
+      if (noticeEl) {
+        if (appState.grupo === 'IV') {
+          noticeEl.innerHTML = `
+            <div class="inset inset--warning">
+              <strong>Grupo IV selecionado (Medicina):</strong> No Anexo III, o curso de <strong>Medicina</strong> (40 vagas) é ofertado pela <strong>FACMAR - MARICÁ</strong>. Caso deseje outro curso, o grupo será ajustado automaticamente para o Grupo I.
+            </div>
+          `;
+        } else {
+          noticeEl.innerHTML = `
+            <div class="inset">
+              <strong>Grupos I, II e III (exceto Medicina):</strong> Selecionar <strong>Medicina</strong> ajustará seu grupo para o <strong>Grupo IV</strong> e aplicará as regras específicas desse grupo (Item 4).
+            </div>
+          `;
+        }
+      }
+
+      const selInst = document.getElementById('sel-instituicao');
+      const currentInst = getSelectedInstitutionObj();
+      if (selInst) {
+        selInst.innerHTML = ANEXO_III_INSTITUTIONS.map(inst => `
+          <option value="${escapeHtml(inst.id)}" ${inst.id === currentInst.id ? 'selected' : ''}>${escapeHtml(inst.name)}</option>
+        `).join('');
+      }
+
+      const selCourse = document.getElementById('sel-curso');
+      const currentCourse = getSelectedCourseObj();
+      if (selCourse) {
+        selCourse.innerHTML = currentInst.courses.map(c => `
+          <option value="${escapeHtml(c.name)}" ${c.name === currentCourse.name ? 'selected' : ''}>${escapeHtml(c.name)} (${c.capacity} vagas)</option>
+        `).join('');
+      }
+
+      const cardEl = document.getElementById('selected-course-card');
+      if (cardEl) {
+        cardEl.innerHTML = `
+          <div class="inset inset--positive">
+            <span class="figure-label">Seleção atual do Anexo III</span>
+            <p style="margin:0;">
+              <strong>Instituição:</strong> ${escapeHtml(currentInst.name)}<br>
+              <strong>Curso:</strong> ${escapeHtml(currentCourse.name)} &nbsp;·&nbsp; <strong>Capacidade no edital:</strong> ${currentCourse.capacity} vagas
+            </p>
+          </div>
+        `;
+      }
+
+      const tbody = document.getElementById('anexo-iii-tbody');
+      if (tbody) {
+        const rows = [];
+        ANEXO_III_INSTITUTIONS.forEach(inst => {
+          inst.courses.forEach(c => {
+            const isChosen = inst.id === currentInst.id && c.name === currentCourse.name;
+            rows.push(`
+              <tr class="${isChosen ? 'is-chosen' : ''}">
+                <td>${escapeHtml(inst.name)}</td>
+                <td>${escapeHtml(c.name)}</td>
+                <td>${c.capacity}</td>
+              </tr>
+            `);
+          });
+        });
+        tbody.innerHTML = rows.join('');
+      }
+    }
+
+    function getCandidateDocuments() {
+      const groups = [];
+      const pessoais = [
+        { id: 'cand-rg', title: `RG do candidato (frente e verso)`, desc: `Cópia legível da frente e do verso do documento de identidade oficial (Quadro I).` },
+        { id: 'cand-cpf', title: `CPF do candidato`, desc: `Obrigatório separar documento à parte caso o número do CPF não conste no RG (Quadro I).` },
+        { id: 'cand-titulo', title: `Título de Eleitor e/ou Certidão do Tribunal Regional Eleitoral (TRE)`, desc: `Documento eleitoral do candidato (Item 6.1 e Quadro I).` },
+        { id: 'cand-ctps', title: `Carteira de Trabalho e Previdência Social (CTPS)`, desc: `Páginas com foto, identificação, último contrato e página seguinte em branco; OU Carteira de Trabalho Digital completa e atualizada com todos os contratos selecionados (Item 6.1 e Quadro I).` },
+        { id: 'cand-cnis', title: `Extrato completo do CNIS (INSS) do candidato`, desc: `Emitido pelo INSS contendo todos os vínculos, contribuições e remunerações (Item 6.1 e Quadro I).` }
+      ];
+
+      let estadoCivilTitle = `Certidão de Nascimento do candidato`;
+      if (appState.estadoCivil === 'casado') estadoCivilTitle = `Certidão de Casamento do candidato`;
+      else if (appState.estadoCivil === 'divorciado') estadoCivilTitle = `Certidão de Casamento com averbação de divórcio`;
+      else if (appState.estadoCivil === 'uniao_estavel') estadoCivilTitle = `Certidão de União Estável anterior a 2021`;
+
+      pessoais.push({ id: 'cand-estado-civil', title: estadoCivilTitle, desc: `Documento de registro civil atualizado (Item 6.1).` });
+
+      if (appState.temFilhosMenores) {
+        pessoais.push({ id: 'cand-filhos', title: `Certidão de Nascimento ou documento oficial dos filhos menores de 18 anos`, desc: `Obrigatório para candidatos com filhos menores de 18 anos (Item 6.1).` });
+      }
+
+      pessoais.push({ id: 'cand-decl-renda', title: `Declaração de Renda individual do candidato`, desc: `Deve ser preenchida e reunida em conjunto com as declarações de renda de todos os residentes no mesmo domicílio (Item 6.4).` });
+      groups.push({ category: `Documentos pessoais do candidato`, items: pessoais });
+
+      const escolaridade = [];
+      if (appState.escolaridadeTipo === 'historico_diploma') {
+        escolaridade.push({ id: 'esc-principal', title: `Histórico Escolar e Diploma ou Certificado de Conclusão do Ensino Médio`, desc: `Comprovação completa de conclusão do Ensino Médio (Item 6.2 e Quadro I).` });
+      } else if (appState.escolaridadeTipo === 'historico_declaracao') {
+        escolaridade.push({ id: 'esc-principal', title: `Histórico Escolar e Declaração de Escolaridade`, desc: `A Declaração de Escolaridade deve ter data de emissão de até 60 dias (Item 6.2 e Quadro I).` });
+      } else {
+        escolaridade.push({ id: 'esc-principal', title: `Declaração de Conclusão do Ensino Médio (sem histórico)`, desc: `Deve informar expressamente onde estudou no 1º e no 2º anos do Ensino Médio (Item 6.2.1 e Quadro I).` });
+      }
+
+      if (appState.grupo === 'I' && appState.grupoIOrigem === 'privada_100') {
+        escolaridade.push({ id: 'esc-bolsa100', title: `Declaração de Bolsa de Estudo Integral (100%)`, desc: `Emitida pela escola privada em Maricá, atestando que a totalidade do Ensino Médio foi custeada com bolsa de 100% de desconto ofertada pela instituição (Item 2.1.1 e Item 6.2.2).` });
+      }
+      groups.push({ category: `Comprovante de escolaridade`, items: escolaridade });
+
+      const residencia = [];
+      if (appState.grupo === 'III' && appState.servidorIsencaoResidencia) {
+        residencia.push({ id: 'res-servidor-contracheques', title: `Contracheques de Servidor Público Efetivo Municipal (2026, 2025, 2024 e 2023)`, desc: `Um contracheque de cada ano para comprovar 3 anos completos de exercício efetivo — isenta da comprovação de residência (Item 6.14 e Quadro III).` });
+      } else {
+        let contaHint = `Somente contas de água, luz, gás, internet ou telefone (fixo ou móvel) dos anos de 2026, 2025, 2024, 2023, 2022 e 2021 (Item 6.3).`;
+        if (appState.residenciaTitular === 'pais_resp') contaHint += ` Como estão em nome dos pais/responsável legal, eles devem constar na declaração de renda bruta familiar (Item 6.3.1).`;
+        residencia.push({ id: 'res-contas-5anos', title: `Comprovantes de residência dos últimos 5 anos completos (2021 a 2026)`, desc: contaHint });
+
+        if (appState.residenciaTitular === 'conjuge') {
+          residencia.push({ id: 'res-conjuge-certidao', title: `Certidão de Casamento ou União Estável averbada antes de dezembro de 2021`, desc: `Obrigatória quando o comprovante de residência está em nome de cônjuge ou companheiro(a), além da inclusão do titular na renda familiar (Item 6.3.1.1).` });
+        } else if (appState.residenciaTitular === 'outros_parentes') {
+          residencia.push({ id: 'res-parentesco-doc', title: `Documento que comprove o grau de parentesco com o titular das contas`, desc: `Exigido para contas em nome de ascendentes/descendentes (Item 6.3.1.2).` });
+          residencia.push({ id: 'res-em-marica-comprov', title: `Comprovação de conclusão do Ensino Médio no Município de Maricá`, desc: `Exigida pelo Item 6.3.1.2 sempre que o comprovante estiver em nome de ascendentes ou descendentes que não sejam pai e mãe.` });
+        }
+      }
+      groups.push({ category: `Comprovação de residência em Maricá / Exercício efetivo`, items: residencia });
+
+      const especificos = [];
+      if (appState.grupo === 'IV') {
+        if (appState.medicinaSituacao === 'vestibular') {
+          especificos.push({ id: 'med-comprovante', title: `Comprovante de classificação, pré-matrícula ou matrícula no vestibular 2027 de Medicina`, desc: `Para ingresso no 1º período em 2027 em IES conveniada (Itens 4.1.1 e 4.1.2).` });
+        } else {
+          especificos.push({ id: 'med-comprovante', title: `Comprovante de matrícula efetivamente ativa em Medicina`, desc: `Em IES credenciada e regular com o Município. Não é admitida matrícula trancada (Itens 4.1.3.2 e 4.1.3.3).` });
+        }
+      }
+
+      if (appState.cota === 'pcd') {
+        especificos.push({
+          id: 'cota-pcd-laudo',
+          title: `Laudo médico para vaga PCD (impresso ou digital)`,
+          desc: appState.pcdIrreversivel
+            ? `Nome completo, descrição da deficiência, CID, data, assinatura e CRM. Validade por tempo indeterminado para deficiência irreversível ou TEA (Item 6.5.1).`
+            : `Nome completo, descrição da deficiência, código CID, data de emissão, assinatura e CRM (Item 6.5).`
+        });
+      } else if (appState.cota === 'fasp') {
+        especificos.push({ id: 'cota-fasp-ato', title: appState.faspMotivo === 'falecimento' ? `Ato administrativo que reconheça a morte do agente em razão do serviço` : `Ato administrativo que reconheça a incapacidade permanente em razão do serviço`, desc: `Deve conter a identificação do órgão de vinculação (Item 6.6.1).` });
+        if (appState.faspMotivo === 'falecimento') {
+          especificos.push({ id: 'cota-fasp-obito', title: `Certidão de Óbito do agente de segurança pública`, desc: `Exigida na modalidade FASP por falecimento em razão do serviço (Item 6.6.1, I).` });
+        }
+        especificos.push({ id: 'cota-fasp-vinculo', title: `Comprovação do vínculo com o agente e da dependência legal ou econômica`, desc: `Comprova a condição de filho, cônjuge ou dependente legal (Item 6.6.1).` });
+      } else if (appState.cota === 'negros' && appState.grupo === 'IV') {
+        especificos.push({ id: 'cota-negros-autodecl', title: `Autodeclaração de Preto ou Pardo (Anexo II do Edital)`, desc: `Conforme quesito IBGE (Item 4.1.8.2 e 6.6).` });
+      }
+
+      if (especificos.length > 0) {
+        groups.push({ category: `Requisitos específicos de Grupo e Cota`, items: especificos });
+      }
+      return groups;
+    }
+
+    function getResidentDocuments(resident) {
+      const docs = [];
+      const cats = Array.isArray(resident.categories) ? resident.categories : [];
+      const catLabelMap = {};
+      OCCUPATIONS.forEach(o => { catLabelMap[o.id] = o.label; });
+
+      if (!resident.isCandidate) {
+        docs.push({
+          id: `res-${resident.id}-id`,
+          title: resident.menor18 ? `RG e CPF do morador (ou Certidão de Nascimento, caso não possua RG/CPF)` : `Cópia do RG e do CPF do morador`,
+          desc: `Obrigatório para todos os integrantes da composição familiar (Item 6.1.1 e Quadro I).`
+        });
+        docs.push({
+          id: `res-${resident.id}-decl-renda`,
+          title: `Declaração de Renda individual deste morador`,
+          desc: `Deve ser reunida em conjunto com as declarações de todos os residentes no mesmo domicílio (Item 6.4).`
+        });
+      }
+
+      if (cats.length === 0) return docs;
+
+      const docMap = new Map();
+      function addDoc(key, docObj, sourceCatId) {
+        const srcName = catLabelMap[sourceCatId] || sourceCatId;
+        if (!docMap.has(key)) {
+          docMap.set(key, { id: docObj.id, title: docObj.title, desc: docObj.desc, sources: [srcName] });
+        } else {
+          const existing = docMap.get(key);
+          if (!existing.sources.includes(srcName)) existing.sources.push(srcName);
+        }
+      }
+
+      cats.forEach(cat => {
+        if (cat === 'estudante') {
+          addDoc('decl_escolaridade', { id: `res-${resident.id}-esc`, title: `Declaração de Escolaridade (emitida em até 60 dias)`, desc: `Comprova a condição de estudante no Quadro II.` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — já listado também nos itens do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Emitido pelo INSS contendo todos os vínculos, contribuições e remunerações.` }, cat);
+          if (!resident.menor14) addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Com recibo de entrega ou declaração de isento informando a condição.` }, cat);
+          addDoc('banco_3m', { id: `res-${resident.id}-banco`, title: cats.length === 1 ? `Extrato bancário dos últimos 3 meses OU Certidão Negativa CCS (Banco Central)` : `Extrato bancário dos últimos 3 meses`, desc: `Extrato dos últimos 3 meses informando os valores recebidos (Quadro II).` }, cat);
+        }
+        if (cat === 'assalariado') {
+          addDoc('contracheque', { id: `res-${resident.id}-contracheque`, title: `Contracheque (emitido no máximo há 3 meses)`, desc: `Comprovante salarial recente (Quadro II).` }, cat);
+          addDoc('ctps', { id: resident.isCandidate ? 'cand-ctps' : `res-${resident.id}-ctps`, title: resident.isCandidate ? `Carteira de Trabalho (CTPS) — sincronizada com o item do candidato` : `Carteira de Trabalho (CTPS) física ou Digital completa`, desc: `Foto, identificação, último contrato e página seguinte em branco; ou Carteira Digital completa.` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
+          addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Original com recibo ou declaração de isento.` }, cat);
+        }
+        if (cat === 'rural') {
+          addDoc('banco_3m', { id: `res-${resident.id}-banco`, title: `Extrato bancário dos últimos 3 meses informando a remuneração`, desc: `Acompanhado de comprovação da atividade rural (Quadro II).` }, cat);
+          addDoc('atividade_rural', { id: `res-${resident.id}-rural`, title: `Comprovantes da atividade rural`, desc: `Quaisquer meios que comprovem o exercício da atividade rural.` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
+          addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Original com recibo ou declaração de isento.` }, cat);
+        }
+        if (cat === 'aposentado') {
+          addDoc('banco_3m', { id: `res-${resident.id}-banco`, title: `Extrato bancário dos últimos 3 meses informando a remuneração`, desc: `Extrato bancário completo (Quadro II).` }, cat);
+          addDoc('beneficio_prev', { id: `res-${resident.id}-prev`, title: `Extrato mais recente do pagamento do benefício previdenciário`, desc: `Emitido pelo órgão previdenciário com valor, identificação e número do benefício.` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
+          addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Com recibo ou declaração de isento.` }, cat);
+        }
+        if (cat === 'informal') {
+          addDoc('banco_3m', { id: `res-${resident.id}-banco`, title: `Extrato bancário dos últimos 3 meses informando a remuneração`, desc: `Extrato bancário completo (Quadro II).` }, cat);
+          addDoc('ctps', { id: resident.isCandidate ? 'cand-ctps' : `res-${resident.id}-ctps`, title: resident.isCandidate ? `Carteira de Trabalho (CTPS) — sincronizada com o item do candidato` : `Carteira de Trabalho (CTPS) física ou Digital completa`, desc: `Foto, identificação, último contrato e página em branco.` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
+          addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Com recibo ou declaração de isento.` }, cat);
+        }
+        if (cat === 'autonomo') {
+          addDoc('autodecl_renda', { id: `res-${resident.id}-autodecl`, title: `Autodeclaração de renda (Empresário / Autônomo)`, desc: `Deve incluir rendimentos gerais, inclusive aluguéis (Quadro II).` }, cat);
+          addDoc('banco_3m', { id: `res-${resident.id}-banco`, title: `Extrato bancário dos últimos 3 meses informando a remuneração`, desc: `Extrato completo (Quadro II).` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
+          addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Com recibo ou declaração de isento.` }, cat);
+        }
+        if (cat === 'mei') {
+          addDoc('dasn_mei', { id: `res-${resident.id}-dasn`, title: `Declaração Anual de Faturamento – DASN-SIMEI de 2025`, desc: `Comprovante anual de faturamento do MEI (Quadro II).` }, cat);
+          addDoc('banco_3m', { id: `res-${resident.id}-banco`, title: `Extrato bancário dos últimos 3 meses informando o faturamento`, desc: `Extrato dos últimos 3 meses (Quadro II).` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
+          addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Com recibo ou declaração de isento.` }, cat);
+        }
+        if (cat === 'programa_social') {
+          addDoc('banco_3m', { id: `res-${resident.id}-banco`, title: `Extrato bancário dos últimos 3 meses informando a remuneração`, desc: `Extrato dos últimos 3 meses (Quadro II).` }, cat);
+          addDoc('extrato_prog_social', { id: `res-${resident.id}-social`, title: `Extrato mais recente do pagamento de cada benefício social`, desc: `Deve informar o valor de cada benefício recebido (Quadro II).` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
+          addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Com recibo ou declaração de isento.` }, cat);
+        }
+        if (cat === 'desempregado') {
+          addDoc('ctps', { id: resident.isCandidate ? 'cand-ctps' : `res-${resident.id}-ctps`, title: resident.isCandidate ? `Carteira de Trabalho (CTPS) — sincronizada com o item do candidato` : `Carteira de Trabalho (CTPS) física ou Digital completa`, desc: `Foto, identificação, último contrato e página em branco.` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
+          addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Com recibo ou declaração de isento.` }, cat);
+          addDoc('banco_3m', { id: `res-${resident.id}-banco`, title: `Extrato bancário dos últimos 3 meses`, desc: `Extrato bancário dos últimos 3 meses (Quadro II).` }, cat);
+        }
+        if (cat === 'menor_fora_escolar') {
+          addDoc('cert_nasc_menor4', { id: `res-${resident.id}-certmenor4`, title: `Certidão de Nascimento (menor de 4 anos em 31/03/2026)`, desc: `Para crianças fora da idade escolar (Quadro II).` }, cat);
+          addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
+        }
+      });
+
+      docMap.forEach(item => {
+        docs.push({ id: item.id, title: item.title, desc: `${item.desc} [Exigido por: ${item.sources.join(' · ')}]` });
+      });
+      return docs;
+    }
+
+    function getAllUniqueDocumentIds() {
+      const seen = new Set();
+      const all = [];
+      getCandidateDocuments().forEach(group => {
+        group.items.forEach(item => {
+          if (!seen.has(item.id)) { seen.add(item.id); all.push(item); }
+        });
+      });
+      appState.residents.forEach(res => {
+        getResidentDocuments(res).forEach(item => {
+          if (!seen.has(item.id)) { seen.add(item.id); all.push(item); }
+        });
+      });
+      return all;
+    }
+
+    function renderDocumentRow(doc, domSuffix) {
+      const isChecked = Boolean(appState.docChecks[doc.id]);
+      const checkId = `chk-${doc.id}-${domSuffix}`;
+      return `
+        <div class="doc-row">
+          <div class="doc-check-wrap">
+            <input type="checkbox" id="${escapeHtml(checkId)}" ${isChecked ? 'checked' : ''} onchange="toggleDocCheck('${escapeHtml(doc.id)}', this.checked)" aria-label="Marcar documento como separado: ${escapeHtml(doc.title)}">
+          </div>
+          <div class="doc-info">
+            <label class="doc-title" for="${escapeHtml(checkId)}">${escapeHtml(doc.title)}</label>
+            <span class="doc-meta">${escapeHtml(doc.desc)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGroupSection() {
+      const container = document.getElementById('group-options');
+      if (container) {
+        container.innerHTML = GROUPS.map(g => {
+          const selected = appState.grupo === g.id;
+          return `
+            <label class="option-row ${selected ? 'is-selected' : ''}">
+              <input type="radio" name="grupo" value="${escapeHtml(g.id)}" ${selected ? 'checked' : ''} onchange="selectGroup('${escapeHtml(g.id)}')">
+              <span class="option-body">
+                <span class="option-title"><span>${escapeHtml(g.title)}</span><span class="tag">${escapeHtml(g.badge)}</span></span>
+                <span class="option-desc">${escapeHtml(g.desc)}</span>
+              </span>
+            </label>
+          `;
+        }).join('');
+      }
+
+      const subEl = document.getElementById('group-subquestions');
+      if (subEl) {
+        if (appState.grupo === 'I') {
+          subEl.innerHTML = `
+            <div class="conditional-panel">
+              <div class="field-group">
+                <span class="field-label">Onde você concluiu o Ensino Médio em Maricá? (Grupo I)</span>
+                <div class="option-stack">
+                  <label class="option-row ${appState.grupoIOrigem === 'publica' ? 'is-selected' : ''}">
+                    <input type="radio" name="grupoIOrigem" value="publica" ${appState.grupoIOrigem === 'publica' ? 'checked' : ''} onchange="updateField('grupoIOrigem', 'publica')">
+                    <span class="option-body"><span class="option-title">Escola pública em Maricá</span><span class="option-desc">Ensino Médio integralmente cursado na rede pública no Município.</span></span>
+                  </label>
+                  <label class="option-row ${appState.grupoIOrigem === 'privada_100' ? 'is-selected' : ''}">
+                    <input type="radio" name="grupoIOrigem" value="privada_100" ${appState.grupoIOrigem === 'privada_100' ? 'checked' : ''} onchange="updateField('grupoIOrigem', 'privada_100')">
+                    <span class="option-body"><span class="option-title">Escola privada em Maricá com bolsa de 100%</span><span class="option-desc">Exigirá Declaração de Bolsa de Estudo Integral (Item 6.2.2).</span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (appState.grupo === 'III') {
+          subEl.innerHTML = `
+            <div class="conditional-panel">
+              <div class="field-group">
+                <span class="field-label">Comprovação de residência para Servidor Efetivo Municipal (Item 6.14)</span>
+                <div class="option-stack">
+                  <label class="option-row ${appState.servidorIsencaoResidencia ? 'is-selected' : ''}">
+                    <input type="radio" name="srvIsencao" ${appState.servidorIsencaoResidencia ? 'checked' : ''} onchange="updateField('servidorIsencaoResidencia', true)">
+                    <span class="option-body"><span class="option-title">Usar isenção de residência (separar contracheques de 2023 a 2026)</span></span>
+                  </label>
+                  <label class="option-row ${!appState.servidorIsencaoResidencia ? 'is-selected' : ''}">
+                    <input type="radio" name="srvIsencao" ${!appState.servidorIsencaoResidencia ? 'checked' : ''} onchange="updateField('servidorIsencaoResidencia', false)">
+                    <span class="option-body"><span class="option-title">Comprovar residência de 5 anos normalmente (contas 2021 a 2026)</span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (appState.grupo === 'IV') {
+          subEl.innerHTML = `
+            <div class="conditional-panel">
+              <div class="field-group">
+                <span class="field-label">Situação no curso de Medicina (Item 4.1.3)</span>
+                <div class="option-stack">
+                  <label class="option-row ${appState.medicinaSituacao === 'vestibular' ? 'is-selected' : ''}">
+                    <input type="radio" name="medSit" ${appState.medicinaSituacao === 'vestibular' ? 'checked' : ''} onchange="updateField('medicinaSituacao', 'vestibular')">
+                    <span class="option-body"><span class="option-title">Ingresso no 1º período (Vestibular 2027)</span></span>
+                  </label>
+                  <label class="option-row ${appState.medicinaSituacao === 'em_curso' ? 'is-selected' : ''}">
+                    <input type="radio" name="medSit" ${appState.medicinaSituacao === 'em_curso' ? 'checked' : ''} onchange="updateField('medicinaSituacao', 'em_curso')">
+                    <span class="option-body"><span class="option-title">Candidato em curso (matrícula ativa)</span></span>
+                  </label>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inp-med-mensalidade">Valor da mensalidade de referência (opcional, R$)</label>
+                <input type="number" class="text-input" id="inp-med-mensalidade" min="0" step="10" value="${escapeHtml(appState.medicinaMensalidade)}" placeholder="Ex.: 9500" oninput="updateMedMensalidade(this.value)">
+              </div>
+            </div>
+          `;
+        } else {
+          subEl.innerHTML = '';
+        }
+      }
+
+      const chkMarica = document.getElementById('chk-tempo-marica');
+      if (chkMarica) chkMarica.checked = Boolean(appState.tempoMarica5Anos);
+      const chkImp = document.getElementById('chk-sem-impedimento');
+      if (chkImp) chkImp.checked = Boolean(appState.semImpedimento);
+
+      const warnEl = document.getElementById('eligibility-warning');
+      if (warnEl) {
+        warnEl.innerHTML = (!appState.tempoMarica5Anos || !appState.semImpedimento)
+          ? `<div class="inset inset--error" style="margin-top:var(--space-sm);"><strong>Atenção aos requisitos eliminatórios (Item 3.1):</strong> O cumprimento dos 5 anos de residência (ou 3 anos para servidor efetivo no Grupo III) e a ausência de impedimentos são obrigatórios.</div>`
+          : '';
+      }
+    }
+
+    function renderCotaSection() {
+      const container = document.getElementById('cota-options');
+      if (container) {
+        container.innerHTML = COTAS.map(c => {
+          if (c.onlyGroupIV && appState.grupo !== 'IV') return '';
+          const selected = appState.cota === c.id;
+          return `
+            <label class="option-row ${selected ? 'is-selected' : ''}">
+              <input type="radio" name="cota" value="${escapeHtml(c.id)}" ${selected ? 'checked' : ''} onchange="selectCota('${escapeHtml(c.id)}')">
+              <span class="option-body">
+                <span class="option-title"><span>${escapeHtml(c.title)}</span><span class="tag">${escapeHtml(c.badge)}</span></span>
+                <span class="option-desc">${escapeHtml(c.desc)}</span>
+              </span>
+            </label>
+          `;
+        }).join('');
+      }
+
+      const subEl = document.getElementById('cota-subquestions');
+      if (subEl) {
+        if (appState.cota === 'pcd') {
+          subEl.innerHTML = `
+            <div class="conditional-panel">
+              <label class="option-row ${appState.pcdIrreversivel ? 'is-selected' : ''}">
+                <input type="checkbox" ${appState.pcdIrreversivel ? 'checked' : ''} onchange="updateField('pcdIrreversivel', this.checked)">
+                <span class="option-body">
+                  <span class="option-title">Deficiência irreversível ou TEA</span>
+                  <span class="option-desc">Validade por tempo indeterminado independente do ano de emissão (Item 6.5.1).</span>
+                </span>
+              </label>
+            </div>
+          `;
+        } else if (appState.cota === 'fasp') {
+          subEl.innerHTML = `
+            <div class="conditional-panel">
+              <div class="field-group">
+                <span class="field-label">Motivo de enquadramento na reserva FASP (Item 6.6.1)</span>
+                <div class="option-stack">
+                  <label class="option-row ${appState.faspMotivo === 'falecimento' ? 'is-selected' : ''}">
+                    <input type="radio" name="faspMotivo" ${appState.faspMotivo === 'falecimento' ? 'checked' : ''} onchange="updateField('faspMotivo', 'falecimento')">
+                    <span class="option-body"><span class="option-title">I — Falecimento em razão do serviço</span></span>
+                  </label>
+                  <label class="option-row ${appState.faspMotivo === 'incapacidade' ? 'is-selected' : ''}">
+                    <input type="radio" name="faspMotivo" ${appState.faspMotivo === 'incapacidade' ? 'checked' : ''} onchange="updateField('faspMotivo', 'incapacidade')">
+                    <span class="option-body"><span class="option-title">II — Incapacidade permanente em razão do serviço</span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (appState.cota === 'negros' && appState.grupo === 'IV') {
+          subEl.innerHTML = `
+            <div class="conditional-panel">
+              <p style="margin:0;"><strong>Comissão de Heteroidentificação:</strong> O candidato autodeclarado negro será convocado para entrevista presencial por critério fenotípico.</p>
+              <details class="anexo-box">
+                <summary>Ver texto modelo da Autodeclaração de Negro (Anexo II)</summary>
+                <p style="margin:var(--space-sm) 0 0 0;font-size:0.9rem;">“Eu, (nome do candidato), portador do RG nº ___, inscrito no CPF sob o nº ___, declaro que sou preto ou pardo, conforme o quesito de cor ou raça utilizado pelo IBGE, para atender ao ITEM 4.1.8.2 do Edital 018/2026 - Passaporte Universitário, para o GRUPO IV – Medicina...”</p>
+              </details>
+            </div>
+          `;
+        } else {
+          subEl.innerHTML = '';
+        }
+      }
+    }
+
+    function renderProfileAndResidenceSection() {
+      const selEsc = document.getElementById('sel-escolaridade');
+      if (selEsc) selEsc.value = appState.escolaridadeTipo;
+      const selCiv = document.getElementById('sel-estado-civil');
+      if (selCiv) selCiv.value = appState.estadoCivil;
+      const chkFilhos = document.getElementById('chk-filhos-menores');
+      if (chkFilhos) chkFilhos.checked = Boolean(appState.temFilhosMenores);
+      const rowFilhos = document.getElementById('row-filhos-menores');
+      if (rowFilhos) rowFilhos.classList.toggle('is-selected', Boolean(appState.temFilhosMenores));
+
+      const resBlock = document.getElementById('residencia-block');
+      if (!resBlock) return;
+
+      if (appState.grupo === 'III' && appState.servidorIsencaoResidencia) {
+        resBlock.innerHTML = `<div class="inset inset--positive"><strong>Isenção de comprovação de residência ativa (Grupo III):</strong> Você optou pelos contracheques de 2023 a 2026 (Item 6.14).</div>`;
+      } else {
+        const resOptions = [
+          { id: 'proprio', title: `Em nome do próprio candidato`, desc: `Contas de água, luz, gás, internet ou telefone de 2021 a 2026.` },
+          { id: 'pais_resp', title: `Em nome dos pais ou responsável legal`, desc: `O titular das contas deve constar na declaração de renda bruta familiar.` },
+          { id: 'conjuge', title: `Em nome de cônjuge ou companheiro(a)`, desc: `Exige certidão de casamento ou união estável anterior a dezembro de 2021.` },
+          { id: 'outros_parentes', title: `Em nome de outros ascendentes ou descendentes`, desc: `Exige parentesco e conclusão do Ensino Médio em Maricá se não for pai/mãe.` }
+        ];
+        resBlock.innerHTML = `
+          <div class="field-group">
+            <span class="field-label">Em nome de quem estão os comprovantes de residência (2021 a 2026)?</span>
+            <div class="option-stack">
+              ${resOptions.map(opt => {
+                const sel = appState.residenciaTitular === opt.id;
+                return `
+                  <label class="option-row ${sel ? 'is-selected' : ''}">
+                    <input type="radio" name="resTitular" ${sel ? 'checked' : ''} onchange="updateField('residenciaTitular', '${escapeHtml(opt.id)}')">
+                    <span class="option-body"><span class="option-title">${escapeHtml(opt.title)}</span><span class="option-desc">${escapeHtml(opt.desc)}</span></span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateBannerOnly() {
+      const totalIncome = appState.residents.reduce((sum, r) => {
+        const val = parseFloat(r.income);
+        return sum + (isNaN(val) || val < 0 ? 0 : val);
+      }, 0);
+      const count = appState.residents.length;
+      const perCapita = count > 0 ? totalIncome / count : 0;
+      const hasAnyIncome = appState.residents.some(r => r.income !== '' && !isNaN(parseFloat(r.income)));
+
+      const bannerEl = document.getElementById('income-calculator-banner');
+      if (!bannerEl) return;
+      if (!hasAnyIncome) {
+        bannerEl.innerHTML = `<div class="inset"><span class="figure-label">Cálculo auxiliar de renda familiar (Item 6.8)</span><p style="margin:0;color:var(--on-surface-variant);">Informe a renda bruta mensal de cada morador abaixo (se desejar) para calcular a renda total e <em>per capita</em>.</p></div>`;
+        return;
+      }
+
+      let ruleStatus = '';
+      const smVal = parseFloat(appState.salarioMinimoRef);
+      if ((appState.grupo === 'I' || appState.grupo === 'II') && !isNaN(smVal) && smVal > 0) {
+        const limit8sm = smVal * 8;
+        ruleStatus = totalIncome <= limit8sm
+          ? `<p style="margin:var(--space-xs) 0 0 0;font-weight:700;color:var(--positive);">Dentro do teto de 8 salários mínimos (${formatBRL(limit8sm)}).</p>`
+          : `<p style="margin:var(--space-xs) 0 0 0;font-weight:700;color:var(--error);">Atenção: ultrapassa 8 salários mínimos (${formatBRL(limit8sm)}).</p>`;
+      }
+      bannerEl.innerHTML = `
+        <div class="inset">
+          <span class="figure-label">Resumo financeiro estimado (${count} ${count === 1 ? 'morador' : 'moradores'})</span>
+          <p style="margin:0;"><strong>Renda bruta total:</strong> ${escapeHtml(formatBRL(totalIncome))} &nbsp;|&nbsp; <strong>Per capita:</strong> ${escapeHtml(formatBRL(perCapita))}</p>
+          ${ruleStatus}
+        </div>
+      `;
+    }
+
+    function renderHouseholdSection() {
+      const countEl = document.getElementById('household-count-display');
+      if (countEl) countEl.textContent = String(appState.residents.length);
+      const decBtn = document.getElementById('btn-dec-morador');
+      if (decBtn) decBtn.disabled = appState.residents.length <= 1;
+      const incBtn = document.getElementById('btn-inc-morador');
+      if (incBtn) incBtn.disabled = appState.residents.length >= 12;
+
+      const smEl = document.getElementById('inp-sm-ref');
+      if (smEl && smEl.value !== String(appState.salarioMinimoRef || '')) {
+        smEl.value = appState.salarioMinimoRef || '';
+      }
+
+      updateBannerOnly();
+
+      const listEl = document.getElementById('residents-list');
+      if (!listEl) return;
+
+      listEl.innerHTML = appState.residents.map((res, idx) => {
+        const docs = getResidentDocuments(res);
+        const doneCount = docs.filter(d => appState.docChecks[d.id]).length;
+        const cats = Array.isArray(res.categories) ? res.categories : [];
+        const hasSocialAndUnemp = cats.includes('desempregado') && cats.includes('programa_social');
+
+        return `
+          <article class="resident-card" aria-label="Morador ${idx + 1}">
+            <div class="resident-header">
+              <h3 class="resident-title">
+                <span>Morador ${idx + 1}: ${escapeHtml(res.name || (res.isCandidate ? 'Você (Candidato)' : 'Integrante'))}</span>
+                ${res.isCandidate ? `<span class="tag">Candidato</span>` : ''}
+                <span class="tag ${doneCount === docs.length && docs.length > 0 ? 'tag--positive' : ''}">${doneCount}/${docs.length} separados</span>
+              </h3>
+              ${!res.isCandidate ? `<button type="button" class="button button--danger-text" onclick="removeResident('${escapeHtml(res.id)}')">${iconSvg('trash')} Remover morador</button>` : ''}
+            </div>
+
+            <div class="resident-fields-grid">
+              <div class="field-group">
+                <label class="field-label" for="res-name-${escapeHtml(res.id)}">Nome ou identificação</label>
+                <input type="text" class="text-input" id="res-name-${escapeHtml(res.id)}" value="${escapeHtml(res.name)}" oninput="updateResidentField('${escapeHtml(res.id)}', 'name', this.value)" placeholder="Ex.: Mãe, Pai, Irmão">
+              </div>
+              ${!res.isCandidate ? `
+                <div class="field-group">
+                  <label class="field-label" for="res-rel-${escapeHtml(res.id)}">Vínculo / parentesco</label>
+                  <select class="select-input" id="res-rel-${escapeHtml(res.id)}" onchange="updateResidentField('${escapeHtml(res.id)}', 'relation', this.value)">
+                    <option value="Mãe/Pai/Responsável" ${res.relation === 'Mãe/Pai/Responsável' ? 'selected' : ''}>Mãe / Pai / Responsável legal</option>
+                    <option value="Cônjuge/Companheiro(a)" ${res.relation === 'Cônjuge/Companheiro(a)' ? 'selected' : ''}>Cônjuge / Companheiro(a)</option>
+                    <option value="Filho(a)" ${res.relation === 'Filho(a)' ? 'selected' : ''}>Filho(a)</option>
+                    <option value="Irmão/Irmã" ${res.relation === 'Irmão/Irmã' ? 'selected' : ''}>Irmão / Irmã</option>
+                    <option value="Avô/Avó/Outro" ${res.relation === 'Avô/Avó/Outro' ? 'selected' : ''}>Outro familiar ou morador</option>
+                  </select>
+                </div>
+              ` : ''}
+              <div class="field-group">
+                <label class="field-label" for="res-inc-${escapeHtml(res.id)}">Renda bruta mensal (opcional, R$)</label>
+                <input type="number" class="text-input" id="res-inc-${escapeHtml(res.id)}" min="0" step="10" value="${escapeHtml(res.income)}" placeholder="0" oninput="updateResidentField('${escapeHtml(res.id)}', 'income', this.value)">
+              </div>
+            </div>
+
+            <div class="resident-flags">
+              ${!res.isCandidate ? `<label class="inline-check"><input type="checkbox" ${res.menor18 ? 'checked' : ''} onchange="updateResidentField('${escapeHtml(res.id)}', 'menor18', this.checked)"><span>Menor de 18 anos</span></label>` : ''}
+              <label class="inline-check"><input type="checkbox" ${res.menor14 ? 'checked' : ''} onchange="updateResidentField('${escapeHtml(res.id)}', 'menor14', this.checked)"><span>Menor de 14 anos (dispensa IRPF)</span></label>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Categoria(s) de renda e ocupação no Quadro II</span>
+              <div class="cat-grid">
+                ${OCCUPATIONS.map(occ => {
+                  if (res.isCandidate && occ.id === 'menor_fora_escolar') return '';
+                  const active = cats.includes(occ.id);
+                  return `<label class="cat-pill ${active ? 'is-selected' : ''}"><input type="checkbox" ${active ? 'checked' : ''} onchange="toggleResidentCategory('${escapeHtml(res.id)}', '${escapeHtml(occ.id)}', this.checked)"><span>${escapeHtml(occ.label)}</span></label>`;
+                }).join('')}
+              </div>
+            </div>
+
+            ${hasSocialAndUnemp ? `<div class="inset inset--warning"><strong>Observação:</strong> Se o benefício social garantir renda, enquadre apenas como <strong>Beneficiário de Programa Social</strong>.</div>` : ''}
+
+            <div class="doc-group">
+              <h4 class="doc-group-title">O que ${escapeHtml(res.name || `Morador ${idx + 1}`)} precisa separar</h4>
+              ${docs.length === 0 ? `<p style="margin:0;color:var(--on-surface-variant);">Selecione pelo menos uma categoria acima.</p>` : docs.map(d => renderDocumentRow(d, res.id)).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCandidateDocsSection() {
+      const container = document.getElementById('candidate-docs-container');
+      if (!container) return;
+      container.innerHTML = getCandidateDocuments().map(group => `
+        <div class="doc-group" style="margin-bottom:var(--space-lg);">
+          <h3 class="doc-group-title">${escapeHtml(group.category)}</h3>
+          ${group.items.map(item => renderDocumentRow(item, 'cand')).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderStatsAndRail() {
+      const allDocs = getAllUniqueDocumentIds();
+      const total = allDocs.length;
+      const done = allDocs.filter(d => Boolean(appState.docChecks[d.id])).length;
+      const pending = Math.max(0, total - done);
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const railBar = document.getElementById('rail-progress-bar');
+      if (railBar) railBar.style.width = `${pct}%`;
+
+      const groupObj = GROUPS.find(g => g.id === appState.grupo);
+      const cotaObj = COTAS.find(c => c.id === appState.cota);
+      const instObj = getSelectedInstitutionObj();
+      const courseObj = getSelectedCourseObj();
+
+      const railList = document.getElementById('rail-summary-list');
+      if (railList) {
+        railList.innerHTML = `
+          <li><span class="summary-key">Etapa</span><span class="summary-val">${currentStep} de ${STEPS.length}</span></li>
+          <li><span class="summary-key">Grupo</span><span class="summary-val">${escapeHtml(groupObj ? `Grupo ${groupObj.id}` : appState.grupo)}</span></li>
+          <li><span class="summary-key">Curso</span><span class="summary-val">${escapeHtml(courseObj.name)}</span></li>
+          <li><span class="summary-key">Instituição</span><span class="summary-val">${escapeHtml(instObj.name)}</span></li>
+          <li><span class="summary-key">Reserva</span><span class="summary-val">${escapeHtml(cotaObj ? cotaObj.title.split('—')[0].trim() : appState.cota)}</span></li>
+          <li><span class="summary-key">Moradores</span><span class="summary-val">${appState.residents.length}</span></li>
+          <li><span class="summary-key">Separados</span><span class="summary-val">${done}/${total} (${pct}%)</span></li>
+        `;
+      }
+
+      const finalTitle = document.getElementById('final-readiness-title');
+      if (finalTitle) finalTitle.textContent = `Situação atual: ${done} de ${total} documentos separados (${pct}%)`;
+
+      const finalSum = document.getElementById('final-readiness-summary');
+      if (finalSum) {
+        finalSum.textContent = pending === 0
+          ? `Todos os documentos da sua lista personalizada estão marcados como separados.`
+          : `Ainda restam ${pending} ${pending === 1 ? 'documento para separar' : 'documentos para separar'} na sua lista.`;
+      }
+    }
+
+    function renderAll() {
+      renderStepperNav();
+      renderGroupSection();
+      renderCotaSection();
+      renderCourseSection();
+      renderProfileAndResidenceSection();
+      renderHouseholdSection();
+      renderCandidateDocsSection();
+      renderStatsAndRail();
+    }
+
+    function selectGroup(groupId) {
+      appState.grupo = groupId;
+      if (groupId !== 'IV' && appState.cota === 'negros') appState.cota = 'geral';
+      if (groupId === 'IV') {
+        appState.instituicaoId = 'facmar';
+        appState.cursoNome = 'Medicina';
+      } else if (getSelectedCourseObj().isMedicine) {
+        appState.instituicaoId = 'vassouras';
+        appState.cursoNome = 'Engenharia de Software';
+      }
+      renderAll();
+      scheduleAutoSave();
+    }
+
+    function selectCota(cotaId) {
+      appState.cota = (cotaId === 'negros' && appState.grupo !== 'IV') ? 'geral' : cotaId;
+      renderAll();
+      scheduleAutoSave();
+    }
+
+    function updateInstitution(instId) {
+      appState.instituicaoId = instId;
+      const inst = getSelectedInstitutionObj();
+      if (!inst.courses.some(c => c.name === appState.cursoNome)) {
+        appState.cursoNome = inst.courses[0].name;
+      }
+      applyCourseGroupSync(getSelectedCourseObj());
+      renderAll();
+      scheduleAutoSave();
+    }
+
+    function updateCourse(courseName) {
+      appState.cursoNome = courseName;
+      applyCourseGroupSync(getSelectedCourseObj());
+      renderAll();
+      scheduleAutoSave();
+    }
+
+    function applyCourseGroupSync(courseObj) {
+      if (!courseObj) return;
+      if (courseObj.isMedicine) {
+        appState.grupo = 'IV';
+      } else if (appState.grupo === 'IV') {
+        appState.grupo = 'I';
+        if (appState.cota === 'negros') appState.cota = 'geral';
+      }
+    }
+
+    function toggleEligibilityFlag(field, checked) {
+      appState[field] = Boolean(checked);
+      renderGroupSection();
+      scheduleAutoSave();
+    }
+
+    function updateField(field, value) {
+      appState[field] = value;
+      renderAll();
+      scheduleAutoSave();
+    }
+
+    function updateMedMensalidade(val) {
+      appState.medicinaMensalidade = val;
+      updateBannerOnly();
+      scheduleAutoSave();
+    }
+
+    function updateSmRef(val) {
+      appState.salarioMinimoRef = val;
+      updateBannerOnly();
+      scheduleAutoSave();
+    }
+
+    function changeHouseholdCount(delta) {
+      const current = appState.residents.length;
+      const target = Math.max(1, Math.min(12, current + delta));
+      if (target === current) return;
+      if (target > current) {
+        for (let i = current; i < target; i++) {
+          appState.residents.push({ id: `r${Date.now()}_${i}`, isCandidate: false, name: `Morador ${i + 1}`, relation: `Mãe/Pai/Responsável`, menor18: false, menor14: false, income: '', categories: ['assalariado'] });
+        }
+      } else {
+        appState.residents = appState.residents.slice(0, target);
+      }
+      renderHouseholdSection();
+      renderStatsAndRail();
+      scheduleAutoSave();
+    }
+
+    function removeResident(resId) {
+      if (appState.residents.length <= 1) return;
+      appState.residents = appState.residents.filter(r => r.id !== resId || r.isCandidate);
+      renderHouseholdSection();
+      renderStatsAndRail();
+      scheduleAutoSave();
+    }
+
+    function updateResidentField(resId, field, value) {
+      const res = appState.residents.find(r => r.id === resId);
+      if (!res) return;
+      res[field] = value;
+      if (field === 'income') updateBannerOnly();
+      else if (field !== 'name') renderHouseholdSection();
+      renderStatsAndRail();
+      scheduleAutoSave();
+    }
+
+    function toggleResidentCategory(resId, catId, checked) {
+      const res = appState.residents.find(r => r.id === resId);
+      if (!res) return;
+      if (!Array.isArray(res.categories)) res.categories = [];
+      res.categories = checked ? (res.categories.includes(catId) ? res.categories : [...res.categories, catId]) : res.categories.filter(c => c !== catId);
+      renderHouseholdSection();
+      renderStatsAndRail();
+      scheduleAutoSave();
+    }
+
+    function toggleDocCheck(docId, checked) {
+      appState.docChecks[docId] = Boolean(checked);
+      renderHouseholdSection();
+      renderCandidateDocsSection();
+      renderStatsAndRail();
+      scheduleAutoSave();
+    }
+
+    async function persistStateToHost() {
+      appState.currentStep = currentStep;
+      appState.visitedSteps = Array.from(visitedSteps).sort((a, b) => a - b);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {}
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try { await window.notebookAppApi.setAppState(appState); } catch (err) {}
+      }
+    }
+
+    function scheduleAutoSave() {
+      if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(persistStateToHost, 250);
+    }
+
+    async function saveQuestionnaireExplicit() {
+      const nowStr = new Date().toLocaleString('pt-BR');
+      appState.lastSavedAt = nowStr;
+      await persistStateToHost();
+      const msgEl = document.getElementById('save-status-msg');
+      if (msgEl) msgEl.textContent = `Progresso salvo neste navegador em ${nowStr}. Você pode fechar e voltar da Etapa ${currentStep} quando quiser.`;
+      renderStatsAndRail();
+    }
+
+    function buildPdfHtml() {
+      const groupObj = GROUPS.find(g => g.id === appState.grupo);
+      const cotaObj = COTAS.find(c => c.id === appState.cota);
+      const instObj = getSelectedInstitutionObj();
+      const courseObj = getSelectedCourseObj();
+
+      const totalIncome = appState.residents.reduce((sum, r) => {
+        const val = parseFloat(r.income);
+        return sum + (isNaN(val) || val < 0 ? 0 : val);
+      }, 0);
+      const count = appState.residents.length;
+      const perCapita = count > 0 ? totalIncome / count : 0;
+
+      const allDocs = getAllUniqueDocumentIds();
+      const done = allDocs.filter(d => Boolean(appState.docChecks[d.id])).length;
+      const total = allDocs.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const candidateSectionsHtml = getCandidateDocuments().map(grp => `
+        <div class="pdf-subtitle">${escapeHtml(grp.category)}</div>
+        <ul class="pdf-doc-list">
+          ${grp.items.map(item => {
+            const checked = Boolean(appState.docChecks[item.id]);
+            return `
+              <li class="pdf-doc-item">
+                <span class="pdf-badge ${checked ? 'pdf-badge--done' : 'pdf-badge--pending'}">${checked ? 'SEPARADO' : 'PENDENTE'}</span>
+                <strong>${escapeHtml(item.title)}</strong>
+                <span class="pdf-doc-desc">${escapeHtml(item.desc)}</span>
+              </li>
+            `;
+          }).join('')}
+        </ul>
+      `).join('');
+
+      const residentsSectionsHtml = appState.residents.map((res, i) => {
+        const catNames = (res.categories || []).map(cid => (OCCUPATIONS.find(x => x.id === cid) || {}).label || cid).join(', ');
+        const docs = getResidentDocuments(res);
+        const incomeStr = res.income !== '' && !isNaN(parseFloat(res.income)) ? formatBRL(res.income) : 'Não informada';
+        return `
+          <div class="pdf-subtitle">Morador ${i + 1}: ${escapeHtml(res.name || 'Integrante')} ${res.relation ? `(${escapeHtml(res.relation)})` : ''} — Renda: ${escapeHtml(incomeStr)}</div>
+          <p style="margin:0 0 4px 0;font-size:8.4pt;color:#505a5f;"><strong>Categoria(s) Quadro II:</strong> ${escapeHtml(catNames || 'Nenhuma selecionada')}</p>
+          <ul class="pdf-doc-list">
+            ${docs.map(doc => {
+              const checked = Boolean(appState.docChecks[doc.id]);
+              return `
+                <li class="pdf-doc-item">
+                  <span class="pdf-badge ${checked ? 'pdf-badge--done' : 'pdf-badge--pending'}">${checked ? 'SEPARADO' : 'PENDENTE'}</span>
+                  <strong>${escapeHtml(doc.title)}</strong>
+                  <span class="pdf-doc-desc">${escapeHtml(doc.desc)}</span>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+        `;
+      }).join('');
+
+      return `
+        <div class="pdf-header">
+          <div class="pdf-kicker">Passaporte Universitário — Maricá/RJ · Edital nº 018/2026</div>
+          <h1 class="pdf-title">Checklist Personalizado de Documentos</h1>
+          <p class="pdf-meta">Gerado em ${escapeHtml(new Date().toLocaleString('pt-BR'))} · Progresso: ${done} de ${total} documentos separados (${pct}%)</p>
+        </div>
+
+        <table class="pdf-grid">
+          <tr>
+            <td colspan="2"><strong>Grupo:</strong> ${escapeHtml(groupObj ? groupObj.title : appState.grupo)}</td>
+          </tr>
+          <tr>
+            <td><strong>Instituição (Anexo III):</strong><br>${escapeHtml(instObj.name)}</td>
+            <td><strong>Curso (Anexo III):</strong><br>${escapeHtml(courseObj.name)} (${courseObj.capacity} vagas)</td>
+          </tr>
+          <tr>
+            <td><strong>Modalidade / Cota:</strong><br>${escapeHtml(cotaObj ? cotaObj.title : appState.cota)}</td>
+            <td><strong>Grupo familiar:</strong><br>${count} ${count === 1 ? 'morador' : 'moradores'} · Total: ${escapeHtml(formatBRL(totalIncome))} (Per capita: ${escapeHtml(formatBRL(perCapita))})</td>
+          </tr>
+        </table>
+
+        <div class="pdf-section-title">1. Documentos Gerais do Candidato</div>
+        ${candidateSectionsHtml}
+
+        <div class="pdf-section-title">2. Documentos por Morador da Residência</div>
+        ${residentsSectionsHtml}
+
+        <div class="pdf-note">
+          <strong>Lembrete oficial:</strong> As inscrições ocorrem exclusivamente no Portal do Candidato (passaporteuniversitario.marica.rj.gov.br) de <strong>18/12/2026 a 01/01/2027 às 23h59</strong>. O valor da renda declarado no sistema deve ser idêntico aos comprovantes anexados.
+        </div>
+      `;
+    }
+
+    function generatePdfReport() {
+      const container = document.getElementById('print-report');
+      if (!container) return;
+      container.innerHTML = buildPdfHtml();
+
+      const msgEl = document.getElementById('save-status-msg');
+      if (msgEl) msgEl.textContent = `Abrindo visualização para salvar em PDF...`;
+
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Clique novamente para confirmar limpeza`;
+        setTimeout(() => { if (btn.dataset.armed === 'true') { btn.dataset.armed = 'false'; btn.textContent = `Limpar tudo e recomeçar`; } }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Limpar tudo e recomeçar`;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+      appState = createDefaultState();
+      currentStep = 1;
+      visitedSteps.clear();
+      visitedSteps.add(1);
+      renderAll();
+      goToStep(1);
+      persistStateToHost();
+    }
+
+    async function loadSavedState() {
+      let saved = null;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const hostState = await window.notebookAppApi.getAppState();
+          if (hostState && typeof hostState === 'object' && Array.isArray(hostState.residents) && hostState.residents.length > 0) {
+            saved = hostState;
+          }
+        } catch (err) {}
+      }
+
+      if (!saved) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object' && Array.isArray(parsed.residents) && parsed.residents.length > 0) {
+              saved = parsed;
+            }
+          }
+        } catch (err) {}
+      }
+
+      return saved;
+    }
+
+    async function initApp() {
+      const saved = await loadSavedState();
+      if (saved) {
+        const merged = Object.assign(createDefaultState(), saved);
+        delete merged.docAttachments;
+        appState = merged;
+
+        const restoredStep = Math.max(1, Math.min(STEPS.length, Number(saved.currentStep) || 1));
+        currentStep = restoredStep;
+        visitedSteps.clear();
+        if (Array.isArray(saved.visitedSteps) && saved.visitedSteps.length > 0) {
+          saved.visitedSteps.forEach(s => {
+            const n = Number(s);
+            if (n >= 1 && n <= STEPS.length) visitedSteps.add(n);
+          });
+        }
+        visitedSteps.add(restoredStep);
+      }
+
+      renderAll();
+      goToStep(currentStep, { skipScroll: true, skipSave: true });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
