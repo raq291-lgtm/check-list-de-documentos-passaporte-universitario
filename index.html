@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="handbook">
-  <title>Guia e Questionário de Documentos — Passaporte Universitário Maricá (Edital 018/2026)</title>
+  <meta name="design-style" content="lojinha-203-handbook">
+  <title>Guia e Questionário de Documentos — Passaporte Universitário Maricá (Edital 018/2026) | Lojinha 203 Soluções</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -13,33 +13,39 @@
     :root {
       color-scheme: light;
 
-      /* Page and surfaces (Handbook) */
+      /* Identidade Visual Lojinha 203 Soluções + Superfícies de Leitura */
       --background: #ffffff;
-      --surface-container-low: #f3f2f1;
-      --surface-container: #e8e7e5;
-      --surface-container-high: #dbdad9;
+      --surface-container-low: #f7f6f0;
+      --surface-container: #eceae0;
+      --surface-container-high: #dfddd0;
 
       /* Ink */
       --on-surface: #0b0c0c;
-      --on-surface-variant: #505a5f;
+      --on-surface-variant: #4a4d45;
 
       /* Rules */
       --outline: #0b0c0c;
-      --outline-variant: #b1b4b6;
+      --outline-variant: #b8b5a6;
 
-      /* Accents */
-      --primary: #162e51;
-      --on-primary: #ffffff;
-      --primary-container: #d2e2f1;
-      --on-primary-container: #0c2d4a;
-      --secondary: #4c2c92;
-      --tertiary: #1a569e;
-      --error: #d4351c;
+      /* Accents (Amarelo da logo + Preto/Grafite Lojinha 203) */
+      --brand-yellow: #f2c916;
+      --brand-yellow-strong: #d9b000;
+      --brand-yellow-soft: #fff7cc;
+      --brand-black: #0b0c0c;
+      --brand-charcoal: #1c1d1a;
+
+      --primary: #0b0c0c;
+      --on-primary: #f2c916;
+      --primary-container: #fff4bd;
+      --on-primary-container: #0b0c0c;
+      --secondary: #2b2d27;
+      --tertiary: #1f201c;
+      --error: #c62818;
       --on-error: #ffffff;
-      --error-container: #fbeae7;
+      --error-container: #fdecea;
 
       /* Data series */
-      --data-1: #1a569e;
+      --data-1: #e0b600;
 
       /* Fonts */
       --font-headline: 'Public Sans', sans-serif;
@@ -50,12 +56,12 @@
       --rounded: 0;
 
       /* Style effects */
-      --top-index-rule: 6px solid var(--primary);
-      --inset-rule: 5px solid var(--tertiary);
+      --top-index-rule: 6px solid var(--brand-yellow);
+      --inset-rule: 5px solid var(--brand-yellow);
       --inset-error-rule: 5px solid var(--error);
-      --button-ground: 0 2px 0 #091526;
-      --button-ground-secondary: 0 2px 0 #858686;
-      --focus-yellow: #ffdd00;
+      --button-ground: 0 2px 0 #000000;
+      --button-ground-secondary: 0 2px 0 #8a8778;
+      --focus-yellow: #f2c916;
       --focus-ring: 3px solid var(--focus-yellow);
       --focus-bar: inset 0 0 0 2px var(--on-surface);
 
@@ -64,10 +70,10 @@
       --positive-container: #e3f2eb;
       --on-positive-container: #004d29;
       --inset-positive-rule: 5px solid var(--positive);
-      --warning: #944d00;
-      --warning-container: #fff4e5;
-      --on-warning-container: #663500;
-      --inset-warning-rule: 5px solid var(--warning);
+      --warning: #8a5a00;
+      --warning-container: #fff6d6;
+      --on-warning-container: #4d3200;
+      --inset-warning-rule: 5px solid var(--brand-yellow-strong);
 
       /* Focused Tool Type Scale */
       --display-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
@@ -118,21 +124,56 @@
     }
     .page-grid * { min-width: 0; }
 
-    /* Top index header */
+    /* Top index header com identidade da Lojinha 203 */
     .index-header {
       border-top: var(--top-index-rule);
-      border-bottom: 1px solid var(--on-surface);
-      padding: var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      background: var(--brand-black);
+      color: #ffffff;
+      padding: var(--space-sm) var(--space-md);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: var(--space-sm);
+      gap: var(--space-md);
       font-family: var(--font-label);
       font-weight: 700;
       font-size: var(--label-size);
       text-transform: uppercase;
       letter-spacing: 0.06em;
+    }
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-logo-img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border: 2px solid var(--brand-yellow);
+      display: block;
+      flex-shrink: 0;
+    }
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-name {
+      color: var(--brand-yellow);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+    .brand-tagline {
+      color: #e5e4dc;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .header-edital-tag {
+      color: var(--brand-yellow);
     }
 
     /* Title block */
@@ -140,6 +181,8 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-xs);
+      border-left: 5px solid var(--brand-yellow);
+      padding-left: var(--space-md);
     }
     .hero-block h1 {
       margin: 0;
@@ -213,8 +256,8 @@
       color: var(--on-surface);
     }
     .stepper-item.is-active .stepper-num {
-      background: var(--on-primary);
-      color: var(--primary);
+      background: var(--brand-yellow);
+      color: var(--brand-black);
     }
     .stepper-item.is-done .stepper-num {
       background: var(--positive);
@@ -247,7 +290,7 @@
       gap: var(--space-md);
       padding: var(--space-lg);
       border: 1px solid var(--outline-variant);
-      border-top: 4px solid var(--primary);
+      border-top: 4px solid var(--brand-yellow);
       background: var(--background);
     }
     .step-section.is-active {
@@ -261,10 +304,14 @@
 
     .step-kicker {
       font-size: var(--label-size);
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--tertiary);
+      color: var(--on-surface);
+      background: var(--brand-yellow-soft);
+      border-left: 3px solid var(--brand-yellow);
+      padding: 2px 8px;
+      align-self: flex-start;
     }
     .step-header {
       display: flex;
@@ -282,6 +329,7 @@
       height: 32px;
       background: var(--primary);
       color: var(--on-primary);
+      border: 2px solid var(--brand-yellow);
       font-weight: 800;
       font-size: 1rem;
       margin-top: 2px;
@@ -410,8 +458,8 @@
     }
     .option-row.is-selected {
       border-color: var(--primary);
-      border-left: 6px solid var(--primary);
-      background: var(--surface-container-low);
+      border-left: 6px solid var(--brand-yellow);
+      background: var(--brand-yellow-soft);
     }
     .option-row input[type="radio"],
     .option-row input[type="checkbox"] {
@@ -419,7 +467,7 @@
       height: 22px;
       margin: 2px 0 0 0;
       flex-shrink: 0;
-      accent-color: var(--primary);
+      accent-color: var(--brand-black);
       cursor: pointer;
     }
     .option-row input:focus-visible {
@@ -471,9 +519,9 @@
       border-bottom: 1px solid var(--outline-variant);
     }
     .course-table th {
-      background: var(--surface-container-low);
+      background: var(--brand-black);
+      color: var(--brand-yellow);
       font-weight: 800;
-      color: var(--on-surface);
       text-transform: uppercase;
       font-size: var(--label-size);
       letter-spacing: 0.04em;
@@ -489,11 +537,11 @@
       display: inline-block;
       padding: 2px 8px;
       font-size: var(--label-size);
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
+      background: var(--brand-black);
+      color: var(--brand-yellow);
       line-height: 1.4;
     }
     .tag--positive {
@@ -509,12 +557,12 @@
       gap: var(--space-sm);
       min-height: 44px;
       font-family: var(--font-label);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 1rem;
       line-height: 1.2;
-      background: var(--primary);
-      color: var(--on-primary);
-      border: 0;
+      background: var(--brand-yellow);
+      color: var(--brand-black);
+      border: 2px solid var(--brand-black);
       border-radius: var(--rounded);
       padding: var(--space-sm) var(--space-md);
       box-shadow: var(--button-ground);
@@ -522,14 +570,17 @@
       text-decoration: none;
       transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-in-out);
     }
-    .button:hover:not(:disabled) { background: var(--tertiary); }
+    .button:hover:not(:disabled) { background: var(--brand-yellow-strong); }
     .button--secondary {
       background: var(--surface-container-low);
       color: var(--on-surface);
       box-shadow: var(--button-ground-secondary);
-      border: 1px solid var(--outline-variant);
+      border: 2px solid var(--outline-variant);
     }
-    .button--secondary:hover:not(:disabled) { background: var(--surface-container); }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
     .button--danger-text {
       background: var(--background);
       color: var(--error);
@@ -633,7 +684,7 @@
     .inline-check input[type="checkbox"] {
       width: 20px;
       height: 20px;
-      accent-color: var(--primary);
+      accent-color: var(--brand-black);
       cursor: pointer;
     }
 
@@ -659,7 +710,7 @@
     }
     .cat-pill.is-selected {
       background: var(--primary-container);
-      border-color: var(--primary);
+      border-color: var(--on-surface);
       font-weight: 700;
       color: var(--on-primary-container);
     }
@@ -668,7 +719,7 @@
       height: 18px;
       margin: 0;
       flex-shrink: 0;
-      accent-color: var(--primary);
+      accent-color: var(--brand-black);
     }
 
     /* Document checklist rows */
@@ -683,8 +734,8 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      color: var(--primary);
-      border-bottom: 2px solid var(--primary);
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--brand-yellow);
       padding-bottom: var(--space-xs);
     }
     .doc-row {
@@ -722,7 +773,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-lg);
-      border-top: 4px solid var(--primary);
+      border-top: 4px solid var(--brand-yellow);
       padding-top: var(--space-md);
       background: var(--background);
     }
@@ -757,7 +808,7 @@
       width: 100%;
       height: 12px;
       background: var(--surface-container);
-      border: 1px solid var(--outline-variant);
+      border: 1px solid var(--outline);
     }
     .progress-fill {
       height: 100%;
@@ -767,7 +818,7 @@
     }
 
     .save-panel {
-      border-top: 4px solid var(--primary);
+      border-top: 4px solid var(--brand-yellow);
       background: var(--surface-container-low);
       padding: var(--space-lg);
       display: flex;
@@ -794,14 +845,14 @@
     details.anexo-box summary {
       font-weight: 700;
       cursor: pointer;
-      color: var(--tertiary);
+      color: var(--on-surface);
       min-height: 36px;
       display: flex;
       align-items: center;
     }
 
     .footer-note {
-      border-top: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--brand-yellow);
       padding-top: var(--space-md);
       font-size: 0.875rem;
       color: var(--on-surface-variant);
@@ -829,17 +880,31 @@
         margin: 0;
       }
       .pdf-header {
-        border-top: 5px solid #162e51;
+        border-top: 5px solid #e0b600;
         border-bottom: 2px solid #0b0c0c;
         padding: 10px 0 12px 0;
         margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .pdf-header-main {
+        flex: 1;
+      }
+      .pdf-logo-img {
+        width: 58px;
+        height: 58px;
+        object-fit: cover;
+        border: 2px solid #0b0c0c;
+        flex-shrink: 0;
       }
       .pdf-kicker {
         font-size: 8.5pt;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #505a5f;
+        color: #4a4d45;
         margin-bottom: 4px;
       }
       .pdf-title {
@@ -850,7 +915,7 @@
       }
       .pdf-meta {
         font-size: 9pt;
-        color: #505a5f;
+        color: #4a4d45;
         margin: 0;
       }
       .pdf-grid {
@@ -861,20 +926,20 @@
         font-size: 9.5pt;
       }
       .pdf-grid td {
-        border: 1px solid #b1b4b6;
+        border: 1px solid #b8b5a6;
         padding: 6px 8px;
         vertical-align: top;
       }
       .pdf-grid strong {
-        color: #162e51;
+        color: #0b0c0c;
       }
       .pdf-section-title {
         font-size: 11pt;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: #162e51;
-        border-bottom: 2px solid #162e51;
+        color: #0b0c0c;
+        border-bottom: 2px solid #e0b600;
         padding-bottom: 3px;
         margin: 16px 0 8px 0;
         page-break-after: avoid;
@@ -912,23 +977,23 @@
         color: #004d29;
       }
       .pdf-badge--pending {
-        background: #f3f2f1;
-        border-color: #505a5f;
+        background: #fff7cc;
+        border-color: #0b0c0c;
         color: #0b0c0c;
       }
       .pdf-doc-desc {
         display: block;
         font-size: 8.2pt;
-        color: #505a5f;
+        color: #4a4d45;
         margin-top: 2px;
       }
       .pdf-note {
         margin-top: 16px;
         padding: 8px 10px;
-        border-left: 4px solid #944d00;
-        background: #fff4e5;
+        border-left: 4px solid #e0b600;
+        background: #fff7cc;
         font-size: 8.5pt;
-        color: #663500;
+        color: #0b0c0c;
         page-break-inside: avoid;
       }
     }
@@ -959,10 +1024,16 @@
 </head>
 <body>
   <div class="page-grid">
-    <!-- Top index header -->
+    <!-- Top index header com logo e identidade da Lojinha 203 Soluções -->
     <header class="index-header">
-      <span>Guia Interativo de Documentação · Edital nº 018/2026</span>
-      <span>Passaporte Universitário — Graduação · Maricá</span>
+      <div class="brand-identity">
+        <img src="lojinha.jpeg" alt="Logo Lojinha 203 Soluções — lâmpada amarela sobre fundo preto" class="brand-logo-img">
+        <div class="brand-meta">
+          <span class="brand-name">LOJINHA 203 SOLUÇÕES</span>
+          <span class="brand-tagline">Serviços de Informática · Papelaria · Plastificação · Recargas</span>
+        </div>
+      </div>
+      <span class="header-edital-tag">Guia Interativo · Edital nº 018/2026 — Passaporte Universitário (Maricá)</span>
     </header>
 
     <!-- Title & Lede -->
@@ -1257,7 +1328,7 @@
         </section>
 
         <footer class="footer-note">
-          <strong>Fonte e aviso prático:</strong> Conteúdo baseado integralmente no Edital nº 018/2026 – Programa Passaporte Universitário (Modalidade Graduação). A inscrição oficial deve ser feita exclusivamente no Portal do Candidato (passaporteuniversitario.marica.rj.gov.br) entre 18/12/2026 e 01/01/2027 às 23h59. Dúvidas: Av. Roberto Silveira, nº 1978, Flamengo, Maricá/RJ.
+          <strong>Lojinha 203 Soluções</strong> · Conteúdo baseado integralmente no Edital nº 018/2026 – Programa Passaporte Universitário (Modalidade Graduação). A inscrição oficial deve ser feita exclusivamente no Portal do Candidato (passaporteuniversitario.marica.rj.gov.br) entre 18/12/2026 e 01/01/2027 às 23h59. Dúvidas: Av. Roberto Silveira, nº 1978, Flamengo, Maricá/RJ.
         </footer>
       </main>
 
@@ -1750,7 +1821,7 @@
         }
         if (cat === 'informal') {
           addDoc('banco_3m', { id: `res-${resident.id}-banco`, title: `Extrato bancário dos últimos 3 meses informando a remuneração`, desc: `Extrato bancário completo (Quadro II).` }, cat);
-          addDoc('ctps', { id: resident.isCandidate ? 'cand-ctps' : `res-${resident.id}-ctps`, title: resident.isCandidate ? `Carteira de Trabalho (CTPS) — sincronizada com o item do candidato` : `Carteira de Trabalho (CTPS) física ou Digital completa`, desc: `Foto, identificação, último contrato e página em branco.` }, cat);
+          addDoc('ctps', { id: resident.isCandidate ? 'cand-ctps' : `res-${resident.id}-ctps`, title: resident.isCandidate ? `Carteira de Trabalho (CTPS) — sincronizada com o item do candidato` : `Carteira de Trabalho (CTPS) física ou Digital completa`, desc: `Foto, identificação, último contrato e página seguinte em branco.` }, cat);
           addDoc('cnis', { id: resident.isCandidate ? 'cand-cnis' : `res-${resident.id}-cnis`, title: resident.isCandidate ? `Extrato completo do CNIS (INSS) — sincronizado com o item do candidato` : `Extrato completo do CNIS (INSS)`, desc: `Vínculos, contribuições e remunerações.` }, cat);
           addDoc('irpf', { id: `res-${resident.id}-irpf`, title: `Declaração de Imposto de Renda (exercício 2026/2025) ou Declaração de Isento`, desc: `Com recibo ou declaração de isento.` }, cat);
         }
@@ -2394,7 +2465,7 @@
         const incomeStr = res.income !== '' && !isNaN(parseFloat(res.income)) ? formatBRL(res.income) : 'Não informada';
         return `
           <div class="pdf-subtitle">Morador ${i + 1}: ${escapeHtml(res.name || 'Integrante')} ${res.relation ? `(${escapeHtml(res.relation)})` : ''} — Renda: ${escapeHtml(incomeStr)}</div>
-          <p style="margin:0 0 4px 0;font-size:8.4pt;color:#505a5f;"><strong>Categoria(s) Quadro II:</strong> ${escapeHtml(catNames || 'Nenhuma selecionada')}</p>
+          <p style="margin:0 0 4px 0;font-size:8.4pt;color:#4a4d45;"><strong>Categoria(s) Quadro II:</strong> ${escapeHtml(catNames || 'Nenhuma selecionada')}</p>
           <ul class="pdf-doc-list">
             ${docs.map(doc => {
               const checked = Boolean(appState.docChecks[doc.id]);
@@ -2412,9 +2483,12 @@
 
       return `
         <div class="pdf-header">
-          <div class="pdf-kicker">Passaporte Universitário — Maricá/RJ · Edital nº 018/2026</div>
-          <h1 class="pdf-title">Checklist Personalizado de Documentos</h1>
-          <p class="pdf-meta">Gerado em ${escapeHtml(new Date().toLocaleString('pt-BR'))} · Progresso: ${done} de ${total} documentos separados (${pct}%)</p>
+          <div class="pdf-header-main">
+            <div class="pdf-kicker">Lojinha 203 Soluções · Passaporte Universitário — Maricá/RJ · Edital nº 018/2026</div>
+            <h1 class="pdf-title">Checklist Personalizado de Documentos</h1>
+            <p class="pdf-meta">Gerado em ${escapeHtml(new Date().toLocaleString('pt-BR'))} · Progresso: ${done} de ${total} documentos separados (${pct}%)</p>
+          </div>
+          <img src="lojinha.jpeg" alt="Logo Lojinha 203 Soluções" class="pdf-logo-img">
         </div>
 
         <table class="pdf-grid">
