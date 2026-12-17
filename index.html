@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -859,145 +860,6 @@
       max-width: 75ch;
     }
 
-    /* Hidden printable PDF container (only visible when printing) */
-    #print-report {
-      display: none;
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        color: #000000;
-        font-size: 11pt;
-        line-height: 1.4;
-      }
-      .page-grid {
-        display: none !important;
-      }
-      #print-report {
-        display: block !important;
-        padding: 0;
-        margin: 0;
-      }
-      .pdf-header {
-        border-top: 5px solid #e0b600;
-        border-bottom: 2px solid #0b0c0c;
-        padding: 10px 0 12px 0;
-        margin-bottom: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .pdf-header-main {
-        flex: 1;
-      }
-      .pdf-logo-img {
-        width: 58px;
-        height: 58px;
-        object-fit: cover;
-        border: 2px solid #0b0c0c;
-        flex-shrink: 0;
-      }
-      .pdf-kicker {
-        font-size: 8.5pt;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #4a4d45;
-        margin-bottom: 4px;
-      }
-      .pdf-title {
-        font-size: 16pt;
-        font-weight: 800;
-        margin: 0 0 4px 0;
-        color: #0b0c0c;
-      }
-      .pdf-meta {
-        font-size: 9pt;
-        color: #4a4d45;
-        margin: 0;
-      }
-      .pdf-grid {
-        display: table;
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 16px;
-        font-size: 9.5pt;
-      }
-      .pdf-grid td {
-        border: 1px solid #b8b5a6;
-        padding: 6px 8px;
-        vertical-align: top;
-      }
-      .pdf-grid strong {
-        color: #0b0c0c;
-      }
-      .pdf-section-title {
-        font-size: 11pt;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #0b0c0c;
-        border-bottom: 2px solid #e0b600;
-        padding-bottom: 3px;
-        margin: 16px 0 8px 0;
-        page-break-after: avoid;
-      }
-      .pdf-subtitle {
-        font-size: 9.5pt;
-        font-weight: 700;
-        margin: 10px 0 4px 0;
-        color: #0b0c0c;
-        page-break-after: avoid;
-      }
-      .pdf-doc-list {
-        list-style: none;
-        padding: 0;
-        margin: 0 0 8px 0;
-      }
-      .pdf-doc-item {
-        padding: 5px 0;
-        border-bottom: 1px solid #e0e0e0;
-        font-size: 9.2pt;
-        page-break-inside: avoid;
-      }
-      .pdf-badge {
-        display: inline-block;
-        font-size: 7.5pt;
-        font-weight: 800;
-        padding: 1px 5px;
-        margin-right: 6px;
-        border: 1px solid #0b0c0c;
-        text-transform: uppercase;
-      }
-      .pdf-badge--done {
-        background: #e3f2eb;
-        border-color: #00703c;
-        color: #004d29;
-      }
-      .pdf-badge--pending {
-        background: #fff7cc;
-        border-color: #0b0c0c;
-        color: #0b0c0c;
-      }
-      .pdf-doc-desc {
-        display: block;
-        font-size: 8.2pt;
-        color: #4a4d45;
-        margin-top: 2px;
-      }
-      .pdf-note {
-        margin-top: 16px;
-        padding: 8px 10px;
-        border-left: 4px solid #e0b600;
-        background: #fff7cc;
-        font-size: 8.5pt;
-        color: #0b0c0c;
-        page-break-inside: avoid;
-      }
-    }
-
     /* Responsive adjustments */
     @media (max-width: 960px) {
       .stepper-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1027,7 +889,7 @@
     <!-- Top index header com logo e identidade da Lojinha 203 Soluções -->
     <header class="index-header">
       <div class="brand-identity">
-        <img src="lojinha.jpeg" alt="Logo Lojinha 203 Soluções — lâmpada amarela sobre fundo preto" class="brand-logo-img">
+        <img src="lojinha.jpeg" alt="Logo Lojinha 203 Soluções — lâmpada amarela sobre fundo preto" class="brand-logo-img" id="header-logo-img">
         <div class="brand-meta">
           <span class="brand-name">LOJINHA 203 SOLUÇÕES</span>
           <span class="brand-tagline">Serviços de Informática · Papelaria · Plastificação · Recargas</span>
@@ -1288,8 +1150,8 @@
           <div class="step-header">
             <span class="step-badge" aria-hidden="true">7</span>
             <div class="step-title-wrap">
-              <h2 id="h-salvar">Salvar questionário e gerar PDF</h2>
-              <p class="step-hint">Seu progresso é salvo automaticamente neste navegador. Você também pode gerar um arquivo PDF organizado para guardar no celular ou computador.</p>
+              <h2 id="h-salvar">Salvar questionário e baixar PDF</h2>
+              <p class="step-hint">Seu progresso é salvo automaticamente neste navegador. Você também pode baixar um arquivo PDF direto para guardar no celular ou computador.</p>
             </div>
           </div>
 
@@ -1305,7 +1167,7 @@
 
             <div class="action-row">
               <button type="button" class="button" id="btn-export-pdf" onclick="generatePdfReport()">
-                Gerar e salvar PDF
+                Baixar PDF direto
               </button>
               <button type="button" class="button button--secondary" id="btn-save-final" onclick="saveQuestionnaireExplicit()">
                 Salvar progresso agora
@@ -1316,7 +1178,7 @@
             </div>
 
             <p class="field-hint" style="margin:0;">
-              Dica: ao clicar em <strong>Gerar e salvar PDF</strong>, escolha a opção <em>“Salvar como PDF”</em> na janela de impressão do seu celular ou computador.
+              Dica: ao clicar em <strong>Baixar PDF direto</strong>, o arquivo <em>checklist-passaporte-universitario-2026.pdf</em> será salvo automaticamente na pasta de downloads do seu aparelho.
             </p>
             <p class="save-feedback" id="save-status-msg" role="status" aria-live="polite"></p>
           </div>
@@ -1359,9 +1221,6 @@
       </aside>
     </div>
   </div>
-
-  <!-- Printable PDF report area (populated dynamically before window.print) -->
-  <div id="print-report" aria-hidden="true"></div>
 
   <api-shim></api-shim>
   <script>
@@ -2425,7 +2284,42 @@
       renderStatsAndRail();
     }
 
-    function buildPdfHtml() {
+    function getLogoDataUrl() {
+      return new Promise(resolve => {
+        const img = document.getElementById('header-logo-img');
+        if (!img || !img.complete || !img.naturalWidth) {
+          resolve(null);
+          return;
+        }
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          resolve(canvas.toDataURL('image/jpeg', 0.9));
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function generatePdfReport() {
+      const msgEl = document.getElementById('save-status-msg');
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        if (msgEl) msgEl.textContent = 'Não foi possível carregar o gerador de PDF. Verifique a conexão com a internet.';
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 40;
+      const maxWidth = pageWidth - margin * 2;
+      let y = 42;
+
       const groupObj = GROUPS.find(g => g.id === appState.grupo);
       const cotaObj = COTAS.find(c => c.id === appState.cota);
       const instObj = getSelectedInstitutionObj();
@@ -2443,91 +2337,128 @@
       const total = allDocs.length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
-      const candidateSectionsHtml = getCandidateDocuments().map(grp => `
-        <div class="pdf-subtitle">${escapeHtml(grp.category)}</div>
-        <ul class="pdf-doc-list">
-          ${grp.items.map(item => {
-            const checked = Boolean(appState.docChecks[item.id]);
-            return `
-              <li class="pdf-doc-item">
-                <span class="pdf-badge ${checked ? 'pdf-badge--done' : 'pdf-badge--pending'}">${checked ? 'SEPARADO' : 'PENDENTE'}</span>
-                <strong>${escapeHtml(item.title)}</strong>
-                <span class="pdf-doc-desc">${escapeHtml(item.desc)}</span>
-              </li>
-            `;
-          }).join('')}
-        </ul>
-      `).join('');
+      function ensureSpace(needed = 24) {
+        if (y + needed > pageHeight - margin) {
+          doc.addPage();
+          y = margin;
+        }
+      }
 
-      const residentsSectionsHtml = appState.residents.map((res, i) => {
-        const catNames = (res.categories || []).map(cid => (OCCUPATIONS.find(x => x.id === cid) || {}).label || cid).join(', ');
-        const docs = getResidentDocuments(res);
+      function addHeading(text, size = 12) {
+        ensureSpace(28);
+        doc.setFillColor(11, 12, 12);
+        doc.rect(margin, y - 12, 4, size + 2, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(size);
+        doc.setTextColor(11, 12, 12);
+        doc.text(text, margin + 10, y);
+        y += size + 8;
+      }
+
+      function addWrappedText(text, size = 10, bold = false, color = [11, 12, 12], indent = 0) {
+        doc.setFont('helvetica', bold ? 'bold' : 'normal');
+        doc.setFontSize(size);
+        doc.setTextColor(color[0], color[1], color[2]);
+        const lines = doc.splitTextToSize(String(text || ''), maxWidth - indent);
+        lines.forEach(line => {
+          ensureSpace(size + 5);
+          doc.text(line, margin + indent, y);
+          y += size + 4;
+        });
+      }
+
+      // Faixa superior Lojinha 203
+      doc.setFillColor(11, 12, 12);
+      doc.rect(margin, y - 16, maxWidth, 62, 'F');
+      doc.setFillColor(242, 201, 22);
+      doc.rect(margin, y - 16, maxWidth, 5, 'F');
+
+      const logoDataUrl = await getLogoDataUrl();
+      if (logoDataUrl) {
+        try {
+          doc.addImage(logoDataUrl, 'JPEG', pageWidth - margin - 52, y - 6, 44, 44);
+        } catch (err) {}
+      }
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(242, 201, 22);
+      doc.text('LOJINHA 203 SOLUÇÕES · EDITAL Nº 018/2026', margin + 12, y + 2);
+
+      doc.setFontSize(14);
+      doc.setTextColor(255, 255, 255);
+      doc.text('Checklist Personalizado — Passaporte Universitário', margin + 12, y + 20);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(229, 228, 220);
+      doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')} · Separados: ${done}/${total} (${pct}%)`, margin + 12, y + 36);
+
+      y += 66;
+
+      // Resumo do perfil
+      addHeading('Resumo do Perfil', 11.5);
+      addWrappedText(`Grupo: ${groupObj ? groupObj.title : appState.grupo}`, 9.8);
+      addWrappedText(`Instituição (Anexo III): ${instObj.name}`, 9.8);
+      addWrappedText(`Curso (Anexo III): ${courseObj.name} (${courseObj.capacity} vagas)`, 9.8);
+      addWrappedText(`Modalidade / Cota: ${cotaObj ? cotaObj.title : appState.cota}`, 9.8);
+      addWrappedText(`Grupo familiar: ${count} ${count === 1 ? 'morador' : 'moradores'} · Renda total: ${formatBRL(totalIncome)} · Per capita: ${formatBRL(perCapita)}`, 9.8);
+      y += 8;
+
+      // 1. Documentos do candidato
+      addHeading('1. Documentos Gerais do Candidato', 11.5);
+      getCandidateDocuments().forEach(grp => {
+        addWrappedText(grp.category, 10.2, true, [11, 12, 12]);
+        grp.items.forEach(item => {
+          const status = appState.docChecks[item.id] ? '[SEPARADO]' : '[PENDENTE]';
+          addWrappedText(`${status} ${item.title}`, 9.5, true, [11, 12, 12], 6);
+          addWrappedText(item.desc, 8.6, false, [74, 77, 69], 12);
+          y += 2;
+        });
+        y += 4;
+      });
+
+      // 2. Documentos por morador
+      addHeading('2. Documentos por Morador da Residência', 11.5);
+      appState.residents.forEach((res, idx) => {
+        const catNames = (res.categories || [])
+          .map(cid => (OCCUPATIONS.find(x => x.id === cid) || {}).label || cid)
+          .join(', ');
         const incomeStr = res.income !== '' && !isNaN(parseFloat(res.income)) ? formatBRL(res.income) : 'Não informada';
-        return `
-          <div class="pdf-subtitle">Morador ${i + 1}: ${escapeHtml(res.name || 'Integrante')} ${res.relation ? `(${escapeHtml(res.relation)})` : ''} — Renda: ${escapeHtml(incomeStr)}</div>
-          <p style="margin:0 0 4px 0;font-size:8.4pt;color:#4a4d45;"><strong>Categoria(s) Quadro II:</strong> ${escapeHtml(catNames || 'Nenhuma selecionada')}</p>
-          <ul class="pdf-doc-list">
-            ${docs.map(doc => {
-              const checked = Boolean(appState.docChecks[doc.id]);
-              return `
-                <li class="pdf-doc-item">
-                  <span class="pdf-badge ${checked ? 'pdf-badge--done' : 'pdf-badge--pending'}">${checked ? 'SEPARADO' : 'PENDENTE'}</span>
-                  <strong>${escapeHtml(doc.title)}</strong>
-                  <span class="pdf-doc-desc">${escapeHtml(doc.desc)}</span>
-                </li>
-              `;
-            }).join('')}
-          </ul>
-        `;
-      }).join('');
 
-      return `
-        <div class="pdf-header">
-          <div class="pdf-header-main">
-            <div class="pdf-kicker">Lojinha 203 Soluções · Passaporte Universitário — Maricá/RJ · Edital nº 018/2026</div>
-            <h1 class="pdf-title">Checklist Personalizado de Documentos</h1>
-            <p class="pdf-meta">Gerado em ${escapeHtml(new Date().toLocaleString('pt-BR'))} · Progresso: ${done} de ${total} documentos separados (${pct}%)</p>
-          </div>
-          <img src="lojinha.jpeg" alt="Logo Lojinha 203 Soluções" class="pdf-logo-img">
-        </div>
+        addWrappedText(`Morador ${idx + 1}: ${res.name || 'Integrante'} (${res.relation || 'Morador'}) — Renda: ${incomeStr}`, 10.2, true);
+        addWrappedText(`Categoria(s) Quadro II: ${catNames || 'Nenhuma selecionada'}`, 8.8, false, [74, 77, 69], 6);
 
-        <table class="pdf-grid">
-          <tr>
-            <td colspan="2"><strong>Grupo:</strong> ${escapeHtml(groupObj ? groupObj.title : appState.grupo)}</td>
-          </tr>
-          <tr>
-            <td><strong>Instituição (Anexo III):</strong><br>${escapeHtml(instObj.name)}</td>
-            <td><strong>Curso (Anexo III):</strong><br>${escapeHtml(courseObj.name)} (${courseObj.capacity} vagas)</td>
-          </tr>
-          <tr>
-            <td><strong>Modalidade / Cota:</strong><br>${escapeHtml(cotaObj ? cotaObj.title : appState.cota)}</td>
-            <td><strong>Grupo familiar:</strong><br>${count} ${count === 1 ? 'morador' : 'moradores'} · Total: ${escapeHtml(formatBRL(totalIncome))} (Per capita: ${escapeHtml(formatBRL(perCapita))})</td>
-          </tr>
-        </table>
+        getResidentDocuments(res).forEach(doc => {
+          const status = appState.docChecks[doc.id] ? '[SEPARADO]' : '[PENDENTE]';
+          addWrappedText(`${status} ${doc.title}`, 9.4, true, [11, 12, 12], 6);
+          addWrappedText(doc.desc, 8.5, false, [74, 77, 69], 12);
+          y += 2;
+        });
+        y += 6;
+      });
 
-        <div class="pdf-section-title">1. Documentos Gerais do Candidato</div>
-        ${candidateSectionsHtml}
+      // Rodapé / Lembrete
+      ensureSpace(46);
+      doc.setFillColor(255, 247, 204);
+      doc.rect(margin, y, maxWidth, 38, 'F');
+      doc.setFillColor(224, 182, 0);
+      doc.rect(margin, y, 4, 38, 'F');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(11, 12, 12);
+      const noteLines = doc.splitTextToSize(
+        'Lembrete oficial: Inscrições exclusivamente em passaporteuniversitario.marica.rj.gov.br de 18/12/2026 a 01/01/2027 às 23h59. O valor da renda declarado deve ser idêntico aos comprovantes.',
+        maxWidth - 16
+      );
+      doc.text(noteLines, margin + 12, y + 14);
 
-        <div class="pdf-section-title">2. Documentos por Morador da Residência</div>
-        ${residentsSectionsHtml}
+      const fileName = 'checklist-passaporte-universitario-2026.pdf';
+      doc.save(fileName);
 
-        <div class="pdf-note">
-          <strong>Lembrete oficial:</strong> As inscrições ocorrem exclusivamente no Portal do Candidato (passaporteuniversitario.marica.rj.gov.br) de <strong>18/12/2026 a 01/01/2027 às 23h59</strong>. O valor da renda declarado no sistema deve ser idêntico aos comprovantes anexados.
-        </div>
-      `;
-    }
-
-    function generatePdfReport() {
-      const container = document.getElementById('print-report');
-      if (!container) return;
-      container.innerHTML = buildPdfHtml();
-
-      const msgEl = document.getElementById('save-status-msg');
-      if (msgEl) msgEl.textContent = `Abrindo visualização para salvar em PDF...`;
-
-      setTimeout(() => {
-        window.print();
-      }, 120);
+      if (msgEl) {
+        msgEl.textContent = `Arquivo ${fileName} baixado diretamente com sucesso.`;
+      }
     }
 
     function handleResetClick(btn) {
